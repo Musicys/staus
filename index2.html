@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>Brand — Minimal Modern</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      scroll-behavior: smooth;
+      background-color: #fafafa;
+      color: #1e1e1e;
+    }
+    .bg-dark-soft { background-color: #0f0f11; color: #f0f0f0; }
+    .card-hover { transition: transform 0.25s ease, box-shadow 0.3s ease, border-color 0.2s ease; }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.08), 0 8px 16px -6px rgba(0, 0, 0, 0.03);
+      border-color: #d1d5db;
+    }
+    .btn-primary { transition: all 0.2s ease; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02); }
+    .btn-primary:hover { background-color: #1f2937; transform: scale(1.01); box-shadow: 0 12px 20px -12px rgba(0, 0, 0, 0.25); }
+    .btn-secondary { transition: all 0.2s ease; border: 1px solid #e2e8f0; }
+    .btn-secondary:hover { background-color: #f8fafc; border-color: #cbd5e1; transform: translateY(-1px); }
+    .fade-in-section {
+      opacity: 0; transform: translateY(20px);
+      transition: opacity 0.7s cubic-bezier(0.25, 0.1, 0.15, 1), transform 0.7s cubic-bezier(0.25, 0.1, 0.15, 1);
+      will-change: opacity, transform;
+    }
+    .fade-in-section.is-visible { opacity: 1; transform: translateY(0); }
+    .stat-number { font-feature-settings: "tnum"; font-variant-numeric: tabular-nums; }
+    details summary::-webkit-details-marker { display: none; }
+    details summary { list-style: none; cursor: pointer; }
+    details summary i { transition: transform 0.2s ease; }
+    details[open] summary i.fa-chevron-down { transform: rotate(180deg); }
+    .drawer-menu { transform: translateX(100%); transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.4, 1); }
+    .drawer-menu.open { transform: translateX(0); }
+    .overlay-bg { transition: opacity 0.3s ease; }
+    .rounded-2xl { border-radius: 1.25rem; }
+    .rounded-3xl { border-radius: 1.75rem; }
+    p, .prose-text { max-width: 70ch; }
+    .max-w-prose-custom { max-width: 62ch; }
+
+    /* 图片容器：渐变兜底 + 真实图加载后无闪白 */
+    .img-frame {
+      background: linear-gradient(135deg, #eef2f6 0%, #dee5ed 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .img-frame img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease, opacity 0.4s ease;
+      opacity: 0;
+    }
+    .img-frame img.loaded { opacity: 1; }
+    .img-frame img:hover { transform: scale(1.02); }
+
+    .counter { display: inline-block; }
+    .lang-btn { transition: all 0.2s ease; }
+    .lang-btn.active { background-color: #1f2937; color: white; }
+    .logo-item { transition: all 0.25s ease; opacity: 0.55; filter: grayscale(1); }
+    .logo-item:hover { opacity: 0.9; filter: grayscale(0); transform: translateY(-2px); }
+  </style>
+</head>
+<body class="antialiased text-[#1e1e1e]">
+
+  <!-- 顶部导航 -->
+  <header class="sticky top-0 z-40 bg-[#fafafa]/90 backdrop-blur-md border-b border-gray-100/80">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+      <div class="flex items-center justify-between h-16 lg:h-20">
+        <div class="flex-shrink-0">
+          <a href="#" class="text-xl font-semibold tracking-tight text-gray-900" data-i18n="logo">Brand</a>
+        </div>
+        <nav class="hidden md:flex space-x-8 lg:space-x-10 text-sm font-medium text-gray-600">
+          <a href="#" class="hover:text-gray-900 transition-colors duration-150" data-i18n="nav.product">Product</a>
+          <a href="#" class="hover:text-gray-900 transition-colors duration-150" data-i18n="nav.solutions">Solutions</a>
+          <a href="#pricing" class="hover:text-gray-900 transition-colors duration-150" data-i18n="nav.pricing">Pricing</a>
+          <a href="#" class="hover:text-gray-900 transition-colors duration-150" data-i18n="nav.docs">Docs</a>
+          <a href="#" class="hover:text-gray-900 transition-colors duration-150" data-i18n="nav.about">About</a>
+        </nav>
+        <div class="flex items-center gap-3">
+          <div class="hidden md:flex items-center gap-1 bg-gray-100 rounded-full p-1">
+            <button data-lang="en" class="lang-btn active px-3 py-1 text-xs font-medium rounded-full text-gray-600">EN</button>
+            <button data-lang="zh" class="lang-btn px-3 py-1 text-xs font-medium rounded-full text-gray-600">中文</button>
+          </div>
+          <a href="#" class="hidden md:inline-flex items-center justify-center px-5 py-2.5 bg-gray-900 text-white text-sm font-medium rounded-full btn-primary hover:bg-gray-800" data-i18n="cta.useNow">Get Started</a>
+          <button id="menuBtn" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-gray-200 text-gray-600 hover:bg-gray-100 transition" aria-label="Menu">
+            <i class="fa-solid fa-bars text-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 移动端抽屉 -->
+  <div id="overlay" class="fixed inset-0 bg-black/20 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300"></div>
+  <div id="drawer" class="fixed top-0 right-0 h-full w-80 max-w-[80vw] bg-white shadow-2xl z-50 drawer-menu p-6 flex flex-col">
+    <div class="flex justify-end mb-8">
+      <button id="closeDrawerBtn" class="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center text-gray-600 hover:bg-gray-50">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+    </div>
+    <nav class="flex flex-col space-y-6 text-lg font-medium text-gray-800">
+      <a href="#" class="hover:text-gray-500 transition" data-i18n="nav.product">Product</a>
+      <a href="#" class="hover:text-gray-500 transition" data-i18n="nav.solutions">Solutions</a>
+      <a href="#pricing" class="hover:text-gray-500 transition" data-i18n="nav.pricing">Pricing</a>
+      <a href="#" class="hover:text-gray-500 transition" data-i18n="nav.docs">Docs</a>
+      <a href="#" class="hover:text-gray-500 transition" data-i18n="nav.about">About</a>
+      <hr class="border-gray-100 my-2">
+      <a href="#" class="inline-flex justify-center items-center bg-gray-900 text-white px-5 py-3 rounded-full text-base btn-primary" data-i18n="cta.useNow">Get Started</a>
+      <div class="flex items-center justify-center gap-2 pt-4">
+        <button data-lang="en" class="lang-btn active px-4 py-2 text-sm font-medium rounded-full bg-gray-100 text-gray-600">English</button>
+        <button data-lang="zh" class="lang-btn px-4 py-2 text-sm font-medium rounded-full bg-gray-100 text-gray-600">中文</button>
+      </div>
+    </nav>
+  </div>
+
+  <main>
+    <!-- Hero -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-12 md:pt-20 lg:pt-24 pb-16 md:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-6 space-y-6">
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-gray-900 leading-[1.1]">
+            <span data-i18n="hero.titlePrefix">Build </span><span class="text-transparent bg-clip-text bg-gradient-to-r from-gray-900 to-gray-500" data-i18n="hero.titleHighlight">High-Performance Digital Experience</span>
+          </h1>
+          <p class="text-base sm:text-lg text-gray-500 leading-relaxed max-w-prose-custom" data-i18n="hero.subtitle">
+            We provide a fast, secure, and stable collaboration platform for modern teams. From startup to scale, bring ideas to life faster.
+          </p>
+          <div class="flex flex-wrap gap-4 pt-2">
+            <a href="#" class="inline-flex items-center justify-center px-6 py-3 bg-gray-900 text-white text-sm font-medium rounded-full btn-primary">
+              <span data-i18n="cta.getStarted">Get Started</span>
+              <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+            </a>
+            <a href="#" class="inline-flex items-center justify-center px-6 py-3 bg-white text-gray-800 text-sm font-medium rounded-full border border-gray-200 btn-secondary" data-i18n="cta.contactUs">Contact Us</a>
+          </div>
+        </div>
+        <div class="lg:col-span-6">
+          <div class="relative rounded-2xl overflow-hidden shadow-2xl shadow-gray-200/60 border border-gray-100 img-frame aspect-[4/3]">
+            <!-- Picsum 稳定图片 ID 0（笔记本/办公场景），真实摄影图 -->
+            <img
+              src="https://picsum.photos/id/0/1200/900"
+              alt="Modern product dashboard preview"
+              loading="eager"
+              class="js-img"
+            >
+            <div class="absolute bottom-4 right-4 bg-white/85 backdrop-blur-sm px-3 py-1.5 rounded-full text-xs font-medium text-gray-600 shadow-sm" data-i18n="hero.preview">Product Preview</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 核心优势 -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-16 md:py-24">
+      <div class="text-center max-w-2xl mx-auto mb-14 fade-in-section">
+        <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-gray-900" data-i18n="advantages.title">Built for Speed &amp; Security</h2>
+        <p class="mt-3 text-gray-500 text-base" data-i18n="advantages.subtitle">Extreme performance, enterprise-grade protection, so you can focus on what matters.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-white/70 p-6 rounded-2xl border border-gray-100 card-hover fade-in-section backdrop-blur-sm">
+          <div class="w-10 h-10 rounded-xl bg-gray-900/5 flex items-center justify-center mb-5 text-gray-800"><i class="fa-solid fa-bolt text-xl"></i></div>
+          <h3 class="text-lg font-medium text-gray-900 mb-2" data-i18n="advantage.speed.title">Lightning Fast</h3>
+          <p class="text-gray-500 text-sm leading-relaxed" data-i18n="advantage.speed.desc">Millisecond response with global edge network acceleration.</p>
+        </div>
+        <div class="bg-white/70 p-6 rounded-2xl border border-gray-100 card-hover fade-in-section backdrop-blur-sm">
+          <div class="w-10 h-10 rounded-xl bg-gray-900/5 flex items-center justify-center mb-5 text-gray-800"><i class="fa-solid fa-shield-halved text-xl"></i></div>
+          <h3 class="text-lg font-medium text-gray-900 mb-2" data-i18n="advantage.security.title">Enterprise Security</h3>
+          <p class="text-gray-500 text-sm leading-relaxed" data-i18n="advantage.security.desc">End-to-end encryption and SOC2 compliance to protect your data.</p>
+        </div>
+        <div class="bg-white/70 p-6 rounded-2xl border border-gray-100 card-hover fade-in-section backdrop-blur-sm">
+          <div class="w-10 h-10 rounded-xl bg-gray-900/5 flex items-center justify-center mb-5 text-gray-800"><i class="fa-solid fa-circle-check text-xl"></i></div>
+          <h3 class="text-lg font-medium text-gray-900 mb-2" data-i18n="advantage.stability.title">Rock-Solid Stability</h3>
+          <p class="text-gray-500 text-sm leading-relaxed" data-i18n="advantage.stability.desc">99.99% SLA availability with multi-active disaster recovery.</p>
+        </div>
+        <div class="bg-white/70 p-6 rounded-2xl border border-gray-100 card-hover fade-in-section backdrop-blur-sm">
+          <div class="w-10 h-10 rounded-xl bg-gray-900/5 flex items-center justify-center mb-5 text-gray-800"><i class="fa-solid fa-wand-magic-sparkles text-xl"></i></div>
+          <h3 class="text-lg font-medium text-gray-900 mb-2" data-i18n="advantage.ease.title">Easy to Use</h3>
+          <p class="text-gray-500 text-sm leading-relaxed" data-i18n="advantage.ease.desc">No complex setup. Get started in 5 minutes. Developer-friendly.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 功能模块（真实图片） -->
+    <section class="bg-white py-16 md:py-24">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 space-y-24 md:space-y-32">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center fade-in-section">
+          <div class="space-y-4">
+            <span class="text-xs font-semibold uppercase tracking-widest text-gray-400" data-i18n="feature1.tag">Real-time Collaboration</span>
+            <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-gray-900" data-i18n="feature1.title">Seamless Syncing, Instant Collaboration</h2>
+            <p class="text-gray-500 leading-relaxed max-w-prose-custom" data-i18n="feature1.desc">Multiple users edit simultaneously, changes visible in real time. Built-in comments and version history for efficient teamwork.</p>
+            <div class="pt-2">
+              <a href="#" class="inline-flex items-center text-sm font-medium text-gray-900 border-b border-gray-300 pb-0.5 hover:border-gray-500 transition"><span data-i18n="feature.learnMore">Learn more</span> <i class="fa-solid fa-arrow-right ml-1 text-xs"></i></a>
+            </div>
+          </div>
+          <div class="rounded-2xl overflow-hidden shadow-lg border border-gray-100 img-frame aspect-[4/3]">
+            <!-- Picsum ID 20：团队协作场景的真实摄影图 -->
+            <img
+              src="https://picsum.photos/id/20/1200/900"
+              alt="Team collaboration"
+              loading="lazy"
+              class="js-img"
+            >
+          </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center fade-in-section">
+          <div class="order-2 lg:order-1 rounded-2xl overflow-hidden shadow-lg border border-gray-100 img-frame aspect-[4/3]">
+            <!-- Picsum ID 180：数据分析/工作台的真实摄影图 -->
+            <img
+              src="https://picsum.photos/id/180/1200/900"
+              alt="Data analytics dashboard"
+              loading="lazy"
+              class="js-img"
+            >
+          </div>
+          <div class="order-1 lg:order-2 space-y-4">
+            <span class="text-xs font-semibold uppercase tracking-widest text-gray-400" data-i18n="feature2.tag">Data Insights</span>
+            <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-gray-900" data-i18n="feature2.title">Insights-Driven Decisions</h2>
+            <p class="text-gray-500 leading-relaxed max-w-prose-custom" data-i18n="feature2.desc">Real-time dashboards and custom reports visualize key metrics to help you grasp business dynamics quickly.</p>
+            <div class="pt-2">
+              <a href="#" class="inline-flex items-center text-sm font-medium text-gray-900 border-b border-gray-300 pb-0.5 hover:border-gray-500 transition"><span data-i18n="feature.learnMore">Learn more</span> <i class="fa-solid fa-arrow-right ml-1 text-xs"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 数据信任区 -->
+    <section class="bg-dark-soft py-16 md:py-24">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div class="text-center mb-16 fade-in-section">
+          <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-white" data-i18n="stats.title">Trusted by Global Teams</h2>
+          <p class="text-gray-400 mt-3 text-base max-w-xl mx-auto" data-i18n="stats.subtitle">We help over 10,000 companies collaborate efficiently.</p>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 text-center">
+          <div class="fade-in-section">
+            <div class="text-4xl md:text-5xl font-semibold text-white stat-number"><span class="counter" data-target="500">0</span><span data-i18n="stats.users.suffix">M+</span></div>
+            <div class="text-sm text-gray-400 mt-2" data-i18n="stats.users.label">Active Users</div>
+          </div>
+          <div class="fade-in-section">
+            <div class="text-4xl md:text-5xl font-semibold text-white stat-number"><span class="counter" data-target="120">0</span><span data-i18n="stats.countries.suffix">+</span></div>
+            <div class="text-sm text-gray-400 mt-2" data-i18n="stats.countries.label">Countries</div>
+          </div>
+          <div class="fade-in-section">
+            <div class="text-4xl md:text-5xl font-semibold text-white stat-number"><span class="counter" data-target="99.99" data-decimal="2">0</span>%</div>
+            <div class="text-sm text-gray-400 mt-2" data-i18n="stats.uptime.label">Uptime SLA</div>
+          </div>
+          <div class="fade-in-section">
+            <div class="text-4xl md:text-5xl font-semibold text-white stat-number"><span class="counter" data-target="98">0</span>%</div>
+            <div class="text-sm text-gray-400 mt-2" data-i18n="stats.satisfaction.label">Satisfaction</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 客户 Logo 墙 -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-16 md:py-24">
+      <div class="text-center mb-14 fade-in-section">
+        <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-gray-900" data-i18n="clients.title">They Use Us</h2>
+        <p class="text-gray-500 mt-3 text-base" data-i18n="clients.subtitle">From startups to Fortune 500, they choose our product.</p>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-8 md:gap-12 items-center justify-items-center fade-in-section">
+        <div class="logo-item">
+          <svg width="88" height="28" viewBox="0 0 88 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="ACME Logo">
+            <path d="M6 22L12 6L18 22H14.8L13.8 19H10.2L9.2 22H6Z" fill="currentColor"/>
+            <path d="M23 22V6H28.5C33 6 36 8.5 36 14C36 19.5 33 22 28.5 22H23ZM26 19H28.3C30.8 19 32.5 17.5 32.5 14C32.5 10.5 30.8 9 28.3 9H26V19Z" fill="currentColor"/>
+            <path d="M41 22V6H44L49 15V6H52V22H49L44 13V22H41Z" fill="currentColor"/>
+            <path d="M60 22V6H63V22H60Z" fill="currentColor"/>
+            <path d="M70 6L73 22H76L78.5 9L81 22H84L81 6H77L74.5 18L72 6H70Z" fill="currentColor"/>
+            <path d="M88 22V6H91V22H88Z" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="logo-item">
+          <svg width="92" height="28" viewBox="0 0 92 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="GLOBEX Logo">
+            <path d="M10 20C7.2 20 5 17.8 5 15C5 12.2 7.2 10 10 10C11.5 10 12.8 10.6 13.7 11.6L11.8 13.3C11.3 12.8 10.7 12.5 10 12.5C8.6 12.5 7.5 13.6 7.5 15C7.5 16.4 8.6 17.5 10 17.5C11 17.5 11.8 17 12.2 16.3H10V14H15V15C15 18 13 20 10 20Z" fill="currentColor"/>
+            <path d="M22 20V10H24.5V17.5H30V20H22Z" fill="currentColor"/>
+            <path d="M38 20C34.7 20 32 17.3 32 14C32 10.7 34.7 8 38 8C41.3 8 44 10.7 44 14C44 17.3 41.3 20 38 20ZM38 17.5C39.9 17.5 41.5 15.9 41.5 14C41.5 12.1 39.9 10.5 38 10.5C36.1 10.5 34.5 12.1 34.5 14C34.5 15.9 36.1 17.5 38 17.5Z" fill="currentColor"/>
+            <path d="M48 20V8H54C56.2 8 58 9.4 58 11.5C58 12.8 57.4 13.8 56.3 14.4C57.8 14.9 58.8 16.2 58.8 18C58.8 20.2 56.8 22 54 22H48V20ZM50.5 13H53.5C54.6 13 55.5 12.4 55.5 11.5C55.5 10.6 54.6 10 53.5 10H50.5V13ZM50.5 17.5H53.8C55 17.5 56 16.9 56 15.8C56 14.7 55 14.1 53.8 14.1H50.5V17.5Z" fill="currentColor"/>
+            <path d="M63 20V8H70.5V10.2H65.5V13H69.8V15.2H65.5V17.8H70.5V20H63Z" fill="currentColor"/>
+            <path d="M75 8L78 14L81 8H84L79 16V22H76V16L71 8H75Z" fill="currentColor"/>
+            <path d="M88 20V8H91V20H88Z" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="logo-item">
+          <svg width="100" height="28" viewBox="0 0 100 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SOFTECH Logo">
+            <path d="M8 20C5.2 20 3 17.8 3 15H5.5C5.5 16.4 6.6 17.5 8 17.5C9.4 17.5 10.5 16.4 10.5 15C10.5 14 10 13.2 9.2 12.8L5.8 11.4C4.2 10.7 3 9 3 7C3 4.2 5.2 2 8 2C10.8 2 13 4.2 13 7H10.5C10.5 5.6 9.4 4.5 8 4.5C6.6 4.5 5.5 5.6 5.5 7C5.5 8 6 8.8 6.8 9.2L10.2 10.6C11.8 11.3 13 13 13 15C13 17.8 10.8 20 8 20Z" fill="currentColor"/>
+            <path d="M22 20C18.7 20 16 17.3 16 14C16 10.7 18.7 8 22 8C25.3 8 28 10.7 28 14C28 17.3 25.3 20 22 20ZM22 17.5C23.9 17.5 25.5 15.9 25.5 14C25.5 12.1 23.9 10.5 22 10.5C20.1 10.5 18.5 12.1 18.5 14C18.5 15.9 20.1 17.5 22 17.5Z" fill="currentColor"/>
+            <path d="M32 20V8H38.5V10.2H34.5V13H38.2V15.2H34.5V20H32Z" fill="currentColor"/>
+            <path d="M43 20V10.2H39.5V8H49V10.2H45.5V20H43Z" fill="currentColor"/>
+            <path d="M53 20V8H60.5V10.2H55.5V13H59.8V15.2H55.5V17.8H60.5V20H53Z" fill="currentColor"/>
+            <path d="M68 20C64.7 20 62 17.3 62 14C62 10.7 64.7 8 68 8C70.5 8 72.6 9.4 73.6 11.5L71.4 12.6C70.8 11.4 69.5 10.5 68 10.5C66.1 10.5 64.5 12.1 64.5 14C64.5 15.9 66.1 17.5 68 17.5C69.5 17.5 70.8 16.6 71.4 15.4L73.6 16.5C72.6 18.6 70.5 20 68 20Z" fill="currentColor"/>
+            <path d="M78 20V8H80.5V12.5H85.5V8H88V20H85.5V14.7H80.5V20H78Z" fill="currentColor"/>
+            <path d="M92 20V8H94.5V20H92Z" fill="currentColor"/>
+            <path d="M98 20V8H100.5V20H98Z" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="logo-item">
+          <svg width="96" height="28" viewBox="0 0 96 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="UMBRELLA Logo">
+            <path d="M8 20V12H4V8H12V12H8V20H8Z" fill="currentColor"/>
+            <path d="M18 20V8H20.5V12.5H25.5V8H28V20H25.5V14.7H20.5V20H18Z" fill="currentColor"/>
+            <path d="M33 20V8H35.5V20H33Z" fill="currentColor"/>
+            <path d="M40 20V8H44C47 8 49 9.5 49 12C49 13.8 47.8 15.2 46 15.8L49.5 20H46.5L43.5 16H42.5V20H40ZM42.5 13.8H44C45.2 13.8 46.3 13.2 46.3 12C46.3 10.8 45.2 10.2 44 10.2H42.5V13.8Z" fill="currentColor"/>
+            <path d="M53 20V8H60.5V10.2H55.5V13H59.8V15.2H55.5V17.8H60.5V20H53Z" fill="currentColor"/>
+            <path d="M65 20V8H67.5V17.8H73V20H65Z" fill="currentColor"/>
+            <path d="M77 20V8H79.5V17.8H85V20H77Z" fill="currentColor"/>
+            <path d="M90 14L86 8H89L91.5 11.8L94 8H97L93 14L97 20H94L91.5 16.2L89 20H86L90 14Z" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="logo-item">
+          <svg width="86" height="28" viewBox="0 0 86 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="STARK Logo">
+            <path d="M8 20C5.2 20 3 17.8 3 15H5.5C5.5 16.4 6.6 17.5 8 17.5C9.4 17.5 10.5 16.4 10.5 15C10.5 14 10 13.2 9.2 12.8L5.8 11.4C4.2 10.7 3 9 3 7C3 4.2 5.2 2 8 2C10.8 2 13 4.2 13 7H10.5C10.5 5.6 9.4 4.5 8 4.5C6.6 4.5 5.5 5.6 5.5 7C5.5 8 6 8.8 6.8 9.2L10.2 10.6C11.8 11.3 13 13 13 15C13 17.8 10.8 20 8 20Z" fill="currentColor"/>
+            <path d="M19 20V10.2H15.5V8H25V10.2H21.5V20H19Z" fill="currentColor"/>
+            <path d="M28 20L33 8H36L41 20H38.2L37.2 17.5H31.8L30.8 20H28ZM32.8 15.3H36.2L34.5 11L32.8 15.3Z" fill="currentColor"/>
+            <path d="M44 20V8H48C51 8 53 9.5 53 12C53 13.8 51.8 15.2 50 15.8L53.5 20H50.5L47.5 16H46.5V20H44ZM46.5 13.8H48C49.2 13.8 50.3 13.2 50.3 12C50.3 10.8 49.2 10.2 48 10.2H46.5V13.8Z" fill="currentColor"/>
+            <path d="M58 20V8H60.5V13L65.5 8H68.5L63.5 13.5L69 20H66L61 14.5V20H58Z" fill="currentColor"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 价格方案 -->
+    <section id="pricing" class="bg-white py-16 md:py-24">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div class="text-center max-w-2xl mx-auto mb-14 fade-in-section">
+          <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-gray-900" data-i18n="pricing.title">Flexible Pricing for Your Stage</h2>
+          <p class="text-gray-500 mt-3 text-base" data-i18n="pricing.subtitle">All plans include core features. Upgrade anytime.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+          <div class="border border-gray-100 rounded-2xl p-8 bg-white card-hover fade-in-section">
+            <h3 class="text-xl font-semibold text-gray-900" data-i18n="pricing.basic.title">Basic</h3>
+            <p class="text-gray-500 text-sm mt-2" data-i18n="pricing.basic.desc">For individuals and small teams</p>
+            <div class="mt-6 text-4xl font-semibold text-gray-900">$0<span class="text-sm font-normal text-gray-400" data-i18n="pricing.perMonth">/mo</span></div>
+            <ul class="mt-8 space-y-3 text-sm text-gray-600">
+              <li class="flex items-center gap-2"><i class="fa-regular fa-circle-check text-green-500 text-xs"></i> <span data-i18n="pricing.basic.f1">5 projects</span></li>
+              <li class="flex items-center gap-2"><i class="fa-regular fa-circle-check text-green-500 text-xs"></i> <span data-i18n="pricing.basic.f2">Basic collaboration</span></li>
+              <li class="flex items-center gap-2"><i class="fa-regular fa-circle-check text-green-500 text-xs"></i> <span data-i18n="pricing.basic.f3">Community support</span></li>
+            </ul>
+            <a href="#" class="mt-8 block w-full py-3 text-center border border-gray-200 rounded-full text-sm font-medium text-gray-800 btn-secondary hover:bg-gray-50 transition" data-i18n="pricing.basic.cta">Get Started</a>
+          </div>
+          <div class="border-2 border-gray-900 rounded-2xl p-8 bg-white relative card-hover fade-in-section shadow-xl shadow-gray-200/30">
+            <span class="absolute -top-3 right-6 bg-gray-900 text-white text-xs font-medium px-3 py-1 rounded-full" data-i18n="pricing.pro.badge">Popular</span>
+            <h3 class="text-xl font-semibold text-gray-900" data-i18n="pricing.pro.title">Pro</h3>
+            <p class="text-gray-500 text-sm mt-2" data-i18n="pricing.pro.desc">For growing teams</p>
+            <div class="mt-6 text-4xl font-semibold text-gray-900">$29<span class="text-sm font-normal text-gray-400" data-i18n="pricing.perMonth">/mo</span></div>
+            <ul class="mt-8 space-y-3 text-sm text-gray-600">
+              <li class="flex items-center gap-2"><i class="fa-regular fa-circle-check text-green-500 text-xs"></i> <span data-i18n="pricing.pro.f1">Unlimited projects</span></li>
+              <li class="flex items-center gap-2"><i class="fa-regular fa-circle-check text-green-500 text-xs"></i> <span data-i18n="pricing.pro.f2">Advanced permissions</span></li>
+              <li class="flex items-center gap-2"><i class="fa-regular fa-circle-check text-green-500 text-xs"></i> <span data-i18n="pricing.pro.f3">Priority support</span></li>
+              <li class="flex items-center gap-2"><i class="fa-regular fa-circle-check text-green-500 text-xs"></i> <span data-i18n="pricing.pro.f4">Data export &amp; API</span></li>
+            </ul>
+            <a href="#" class="mt-8 block w-full py-3 text-center bg-gray-900 text-white rounded-full text-sm font-medium btn-primary" data-i18n="pricing.pro.cta">Buy Now</a>
+          </div>
+          <div class="border border-gray-100 rounded-2xl p-8 bg-white card-hover fade-in-section">
+            <h3 class="text-xl font-semibold text-gray-900" data-i18n="pricing.enterprise.title">Enterprise</h3>
+            <p class="text-gray-500 text-sm mt-2" data-i18n="pricing.enterprise.desc">For large organizations</p>
+            <div class="mt-6 text-4xl font-semibold text-gray-900" data-i18n="pricing.enterprise.price">Custom</div>
+            <ul class="mt-8 space-y-3 text-sm text-gray-600">
+              <li class="flex items-center gap-2"><i class="fa-regular fa-circle-check text-green-500 text-xs"></i> <span data-i18n="pricing.enterprise.f1">Dedicated success manager</span></li>
+              <li class="flex items-center gap-2"><i class="fa-regular fa-circle-check text-green-500 text-xs"></i> <span data-i18n="pricing.enterprise.f2">SSO / Audit logs</span></li>
+              <li class="flex items-center gap-2"><i class="fa-regular fa-circle-check text-green-500 text-xs"></i> <span data-i18n="pricing.enterprise.f3">99.99% SLA</span></li>
+              <li class="flex items-center gap-2"><i class="fa-regular fa-circle-check text-green-500 text-xs"></i> <span data-i18n="pricing.enterprise.f4">Custom integrations</span></li>
+            </ul>
+            <a href="#" class="mt-8 block w-full py-3 text-center border border-gray-200 rounded-full text-sm font-medium text-gray-800 btn-secondary hover:bg-gray-50 transition" data-i18n="pricing.enterprise.cta">Contact Sales</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 常见问题 -->
+    <section class="max-w-4xl mx-auto px-5 sm:px-8 lg:px-10 py-16 md:py-24">
+      <div class="text-center mb-12 fade-in-section">
+        <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-gray-900" data-i18n="faq.title">Frequently Asked Questions</h2>
+        <p class="text-gray-500 mt-3 text-base" data-i18n="faq.subtitle">Need more help? Contact our support team.</p>
+      </div>
+      <div class="space-y-4 fade-in-section">
+        <details class="border-b border-gray-200 py-4 group" open>
+          <summary class="flex items-center justify-between text-base font-medium text-gray-900 cursor-pointer list-none">
+            <span data-i18n="faq.q1">How to get started?</span>
+            <i class="fa-solid fa-chevron-down text-gray-400 text-xs transition-transform duration-200"></i>
+          </summary>
+          <p class="mt-3 text-gray-500 text-sm leading-relaxed max-w-prose-custom" data-i18n="faq.a1">Click "Get Started" at the top right to sign up and enjoy basic features for free. No credit card required.</p>
+        </details>
+        <details class="border-b border-gray-200 py-4">
+          <summary class="flex items-center justify-between text-base font-medium text-gray-900 cursor-pointer list-none">
+            <span data-i18n="faq.q2">Is team collaboration supported?</span>
+            <i class="fa-solid fa-chevron-down text-gray-400 text-xs transition-transform duration-200"></i>
+          </summary>
+          <p class="mt-3 text-gray-500 text-sm leading-relaxed max-w-prose-custom" data-i18n="faq.a2">Yes, all plans support team collaboration. Pro and above offer granular permission management.</p>
+        </details>
+        <details class="border-b border-gray-200 py-4">
+          <summary class="flex items-center justify-between text-base font-medium text-gray-900 cursor-pointer list-none">
+            <span data-i18n="faq.q3">How is data security ensured?</span>
+            <i class="fa-solid fa-chevron-down text-gray-400 text-xs transition-transform duration-200"></i>
+          </summary>
+          <p class="mt-3 text-gray-500 text-sm leading-relaxed max-w-prose-custom" data-i18n="faq.a3">We use end-to-end encryption, SOC2 Type II certified, and TLS 1.3 for all data transfers.</p>
+        </details>
+        <details class="border-b border-gray-200 py-4">
+          <summary class="flex items-center justify-between text-base font-medium text-gray-900 cursor-pointer list-none">
+            <span data-i18n="faq.q4">Can I upgrade or downgrade anytime?</span>
+            <i class="fa-solid fa-chevron-down text-gray-400 text-xs transition-transform duration-200"></i>
+          </summary>
+          <p class="mt-3 text-gray-500 text-sm leading-relaxed max-w-prose-custom" data-i18n="faq.a4">Absolutely. You can adjust your subscription in the console anytime, prorated billing applies.</p>
+        </details>
+        <details class="border-b border-gray-200 py-4">
+          <summary class="flex items-center justify-between text-base font-medium text-gray-900 cursor-pointer list-none">
+            <span data-i18n="faq.q5">Is there a free trial?</span>
+            <i class="fa-solid fa-chevron-down text-gray-400 text-xs transition-transform duration-200"></i>
+          </summary>
+          <p class="mt-3 text-gray-500 text-sm leading-relaxed max-w-prose-custom" data-i18n="faq.a5">Pro offers a 14-day free trial with all advanced features, no payment method required.</p>
+        </details>
+        <details class="border-b border-gray-200 py-4">
+          <summary class="flex items-center justify-between text-base font-medium text-gray-900 cursor-pointer list-none">
+            <span data-i18n="faq.q6">What payment methods are supported?</span>
+            <i class="fa-solid fa-chevron-down text-gray-400 text-xs transition-transform duration-200"></i>
+          </summary>
+          <p class="mt-3 text-gray-500 text-sm leading-relaxed max-w-prose-custom" data-i18n="faq.a6">Alipay, WeChat Pay, UnionPay, and international credit cards (Visa/MasterCard).</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="bg-dark-soft py-20 md:py-28">
+      <div class="max-w-4xl mx-auto text-center px-5 sm:px-8">
+        <h2 class="text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight text-white fade-in-section" data-i18n="cta.title">Ready to boost your team's efficiency?</h2>
+        <p class="text-gray-400 mt-4 text-base max-w-xl mx-auto fade-in-section" data-i18n="cta.subtitle">Join 10,000+ teams experiencing a fast, secure collaboration platform.</p>
+        <div class="mt-8 flex flex-wrap justify-center gap-4 fade-in-section">
+          <a href="#" class="inline-flex items-center justify-center px-8 py-3.5 bg-white text-gray-900 text-sm font-medium rounded-full hover:bg-gray-100 transition shadow-lg shadow-white/10" data-i18n="cta.startFree">Start Free</a>
+          <a href="#" class="inline-flex items-center justify-center px-8 py-3.5 border border-gray-700 text-gray-200 text-sm font-medium rounded-full hover:bg-gray-800 transition" data-i18n="cta.contactSales">Contact Sales</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="bg-white border-t border-gray-100 py-12 md:py-16">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+      <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8 md:gap-10">
+        <div class="col-span-2 md:col-span-1 lg:col-span-2">
+          <div class="text-lg font-semibold text-gray-900" data-i18n="logo">Brand</div>
+          <p class="text-gray-500 text-sm mt-3 max-w-xs" data-i18n="footer.desc">Efficient collaboration platform for modern teams. Simple, powerful, secure.</p>
+          <div class="flex space-x-4 mt-5 text-gray-400">
+            <a href="#" class="hover:text-gray-600 transition"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#" class="hover:text-gray-600 transition"><i class="fa-brands fa-github"></i></a>
+            <a href="#" class="hover:text-gray-600 transition"><i class="fa-brands fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-sm font-medium text-gray-900 uppercase tracking-wider" data-i18n="footer.product">Product</h4>
+          <ul class="mt-4 space-y-2 text-sm text-gray-500">
+            <li><a href="#" class="hover:text-gray-800 transition" data-i18n="footer.product.features">Features</a></li>
+            <li><a href="#" class="hover:text-gray-800 transition" data-i18n="footer.product.pricing">Pricing</a></li>
+            <li><a href="#" class="hover:text-gray-800 transition" data-i18n="footer.product.changelog">Changelog</a></li>
+            <li><a href="#" class="hover:text-gray-800 transition" data-i18n="footer.product.docs">Docs</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-sm font-medium text-gray-900 uppercase tracking-wider" data-i18n="footer.company">Company</h4>
+          <ul class="mt-4 space-y-2 text-sm text-gray-500">
+            <li><a href="#" class="hover:text-gray-800 transition" data-i18n="footer.company.about">About Us</a></li>
+            <li><a href="#" class="hover:text-gray-800 transition" data-i18n="footer.company.blog">Blog</a></li>
+            <li><a href="#" class="hover:text-gray-800 transition" data-i18n="footer.company.careers">Careers</a></li>
+            <li><a href="#" class="hover:text-gray-800 transition" data-i18n="footer.company.press">Press</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-sm font-medium text-gray-900 uppercase tracking-wider" data-i18n="footer.resources">Resources</h4>
+          <ul class="mt-4 space-y-2 text-sm text-gray-500">
+            <li><a href="#" class="hover:text-gray-800 transition" data-i18n="footer.resources.help">Help Center</a></li>
+            <li><a href="#" class="hover:text-gray-800 transition" data-i18n="footer.resources.community">Community</a></li>
+            <li><a href="#" class="hover:text-gray-800 transition" data-i18n="footer.resources.api">API Docs</a></li>
+            <li><a href="#" class="hover:text-gray-800 transition" data-i18n="footer.resources.status">Status</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-sm font-medium text-gray-900 uppercase tracking-wider" data-i18n="footer.legal">Legal</h4>
+          <ul class="mt-4 space-y-2 text-sm text-gray-500">
+            <li><a href="#" class="hover:text-gray-800 transition" data-i18n="footer.legal.privacy">Privacy Policy</a></li>
+            <li><a href="#" class="hover:text-gray-800 transition" data-i18n="footer.legal.terms">Terms of Service</a></li>
+            <li><a href="#" class="hover:text-gray-800 transition" data-i18n="footer.legal.cookies">Cookie Settings</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-gray-100 mt-12 pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-gray-400">
+        <p>© 2025 <span data-i18n="logo">Brand</span>. <span data-i18n="footer.copyright">All rights reserved.</span></p>
+        <p class="mt-2 sm:mt-0" data-i18n="footer.tagline">Designed for showcase · Minimal Modern</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      // ------------------- 翻译字典 -------------------
+      const translations = {
+        en: {
+          logo: 'Brand',
+          'nav.product': 'Product', 'nav.solutions': 'Solutions', 'nav.pricing': 'Pricing', 'nav.docs': 'Docs', 'nav.about': 'About',
+          'cta.useNow': 'Get Started', 'cta.getStarted': 'Get Started', 'cta.contactUs': 'Contact Us', 'cta.startFree': 'Start Free', 'cta.contactSales': 'Contact Sales',
+          'hero.titlePrefix': 'Build ', 'hero.titleHighlight': 'High-Performance Digital Experience',
+          'hero.subtitle': 'We provide a fast, secure, and stable collaboration platform for modern teams. From startup to scale, bring ideas to life faster.',
+          'hero.preview': 'Product Preview',
+          'advantages.title': 'Built for Speed & Security', 'advantages.subtitle': 'Extreme performance, enterprise-grade protection, so you can focus on what matters.',
+          'advantage.speed.title': 'Lightning Fast', 'advantage.speed.desc': 'Millisecond response with global edge network acceleration.',
+          'advantage.security.title': 'Enterprise Security', 'advantage.security.desc': 'End-to-end encryption and SOC2 compliance to protect your data.',
+          'advantage.stability.title': 'Rock-Solid Stability', 'advantage.stability.desc': '99.99% SLA availability with multi-active disaster recovery.',
+          'advantage.ease.title': 'Easy to Use', 'advantage.ease.desc': 'No complex setup. Get started in 5 minutes. Developer-friendly.',
+          'feature1.tag': 'Real-time Collaboration', 'feature1.title': 'Seamless Syncing, Instant Collaboration', 'feature1.desc': 'Multiple users edit simultaneously, changes visible in real time. Built-in comments and version history for efficient teamwork.',
+          'feature2.tag': 'Data Insights', 'feature2.title': 'Insights-Driven Decisions', 'feature2.desc': 'Real-time dashboards and custom reports visualize key metrics to help you grasp business dynamics quickly.',
+          'feature.learnMore': 'Learn more',
+          'stats.title': 'Trusted by Global Teams', 'stats.subtitle': 'We help over 10,000 companies collaborate efficiently.',
+          'stats.users.suffix': 'M+', 'stats.users.label': 'Active Users',
+          'stats.countries.suffix': '+', 'stats.countries.label': 'Countries',
+          'stats.uptime.label': 'Uptime SLA', 'stats.satisfaction.label': 'Satisfaction',
+          'clients.title': 'They Use Us', 'clients.subtitle': 'From startups to Fortune 500, they choose our product.',
+          'pricing.title': 'Flexible Pricing for Your Stage', 'pricing.subtitle': 'All plans include core features. Upgrade anytime.', 'pricing.perMonth': '/mo',
+          'pricing.basic.title': 'Basic', 'pricing.basic.desc': 'For individuals and small teams', 'pricing.basic.f1': '5 projects', 'pricing.basic.f2': 'Basic collaboration', 'pricing.basic.f3': 'Community support', 'pricing.basic.cta': 'Get Started',
+          'pricing.pro.badge': 'Popular', 'pricing.pro.title': 'Pro', 'pricing.pro.desc': 'For growing teams', 'pricing.pro.f1': 'Unlimited projects', 'pricing.pro.f2': 'Advanced permissions', 'pricing.pro.f3': 'Priority support', 'pricing.pro.f4': 'Data export & API', 'pricing.pro.cta': 'Buy Now',
+          'pricing.enterprise.title': 'Enterprise', 'pricing.enterprise.desc': 'For large organizations', 'pricing.enterprise.price': 'Custom', 'pricing.enterprise.f1': 'Dedicated success manager', 'pricing.enterprise.f2': 'SSO / Audit logs', 'pricing.enterprise.f3': '99.99% SLA', 'pricing.enterprise.f4': 'Custom integrations', 'pricing.enterprise.cta': 'Contact Sales',
+          'faq.title': 'Frequently Asked Questions', 'faq.subtitle': 'Need more help? Contact our support team.',
+          'faq.q1': 'How to get started?', 'faq.a1': 'Click "Get Started" at the top right to sign up and enjoy basic features for free. No credit card required.',
+          'faq.q2': 'Is team collaboration supported?', 'faq.a2': 'Yes, all plans support team collaboration. Pro and above offer granular permission management.',
+          'faq.q3': 'How is data security ensured?', 'faq.a3': 'We use end-to-end encryption, SOC2 Type II certified, and TLS 1.3 for all data transfers.',
+          'faq.q4': 'Can I upgrade or downgrade anytime?', 'faq.a4': 'Absolutely. You can adjust your subscription in the console anytime, prorated billing applies.',
+          'faq.q5': 'Is there a free trial?', 'faq.a5': 'Pro offers a 14-day free trial with all advanced features, no payment method required.',
+          'faq.q6': 'What payment methods are supported?', 'faq.a6': 'Alipay, WeChat Pay, UnionPay, and international credit cards (Visa/MasterCard).',
+          'cta.title': 'Ready to boost your team\'s efficiency?', 'cta.subtitle': 'Join 10,000+ teams experiencing a fast, secure collaboration platform.',
+          'footer.desc': 'Efficient collaboration platform for modern teams. Simple, powerful, secure.',
+          'footer.product': 'Product', 'footer.product.features': 'Features', 'footer.product.pricing': 'Pricing', 'footer.product.changelog': 'Changelog', 'footer.product.docs': 'Docs',
+          'footer.company': 'Company', 'footer.company.about': 'About Us', 'footer.company.blog': 'Blog', 'footer.company.careers': 'Careers', 'footer.company.press': 'Press',
+          'footer.resources': 'Resources', 'footer.resources.help': 'Help Center', 'footer.resources.community': 'Community', 'footer.resources.api': 'API Docs', 'footer.resources.status': 'Status',
+          'footer.legal': 'Legal', 'footer.legal.privacy': 'Privacy Policy', 'footer.legal.terms': 'Terms of Service', 'footer.legal.cookies': 'Cookie Settings',
+          'footer.copyright': 'All rights reserved.', 'footer.tagline': 'Designed for showcase · Minimal Modern'
+        },
+        zh: {
+          logo: '品牌官网',
+          'nav.product': '产品', 'nav.solutions': '解决方案', 'nav.pricing': '价格', 'nav.docs': '文档', 'nav.about': '关于我们',
+          'cta.useNow': '立即使用', 'cta.getStarted': '立即使用', 'cta.contactUs': '联系我们', 'cta.startFree': '免费开始', 'cta.contactSales': '联系销售',
+          'hero.titlePrefix': '构建', 'hero.titleHighlight': '高效数字体验',
+          'hero.subtitle': '我们为现代团队提供极速、安全、稳定的协作平台。从初创到规模化，让每一个想法都能更快落地。',
+          'hero.preview': '产品界面预览',
+          'advantages.title': '为速度与安全而生', 'advantages.subtitle': '极致性能，企业级防护，让您专注于核心业务。',
+          'advantage.speed.title': '闪电速度', 'advantage.speed.desc': '毫秒级响应，全球边缘网络加速，体验从未如此流畅。',
+          'advantage.security.title': '企业级安全', 'advantage.security.desc': '端到端加密，SOC2 合规，保障每一份数据的安全。',
+          'advantage.stability.title': '极致稳定', 'advantage.stability.desc': '99.99% SLA 可用性，多活容灾，业务永续。',
+          'advantage.ease.title': '开箱即用', 'advantage.ease.desc': '无需复杂配置，5 分钟上手，开发者友好。',
+          'feature1.tag': '实时协作', 'feature1.title': '无缝协同，即刻同步', 'feature1.desc': '多人同时编辑，变更实时可见。内建评论与版本历史，让团队沟通更高效。',
+          'feature2.tag': '数据洞察', 'feature2.title': '洞察驱动决策', 'feature2.desc': '实时仪表盘与自定义报表，可视化关键指标，助您快速把握业务动态。',
+          'feature.learnMore': '了解更多',
+          'stats.title': '全球团队信赖之选', 'stats.subtitle': '我们帮助超过 10,000 家企业实现高效协作。',
+          'stats.users.suffix': '万+', 'stats.users.label': '活跃用户',
+          'stats.countries.suffix': '+', 'stats.countries.label': '覆盖国家',
+          'stats.uptime.label': '服务可用性', 'stats.satisfaction.label': '客户满意度',
+          'clients.title': '他们都在使用', 'clients.subtitle': '从初创公司到财富 500 强，选择我们的产品。',
+          'pricing.title': '灵活定价，匹配您的阶段', 'pricing.subtitle': '所有方案均包含核心功能，可随时升级。', 'pricing.perMonth': '/月',
+          'pricing.basic.title': '基础版', 'pricing.basic.desc': '适合个人与小团队', 'pricing.basic.f1': '5 个项目', 'pricing.basic.f2': '基础协作功能', 'pricing.basic.f3': '社区支持', 'pricing.basic.cta': '开始使用',
+          'pricing.pro.badge': '推荐', 'pricing.pro.title': '专业版', 'pricing.pro.desc': '适合成长型团队', 'pricing.pro.f1': '无限项目', 'pricing.pro.f2': '高级权限管理', 'pricing.pro.f3': '优先技术支持', 'pricing.pro.f4': '数据导出与API', 'pricing.pro.cta': '立即购买',
+          'pricing.enterprise.title': '企业版', 'pricing.enterprise.desc': '适合大型组织', 'pricing.enterprise.price': '定制', 'pricing.enterprise.f1': '专属客户成功经理', 'pricing.enterprise.f2': 'SSO / 审计日志', 'pricing.enterprise.f3': '99.99% SLA', 'pricing.enterprise.f4': '定制集成', 'pricing.enterprise.cta': '联系销售',
+          'faq.title': '常见问题', 'faq.subtitle': '需要更多帮助？请联系我们的支持团队。',
+          'faq.q1': '如何开始使用？', 'faq.a1': '点击右上角「立即使用」注册账号，即可免费体验基础版功能。无需信用卡。',
+          'faq.q2': '是否支持团队协作？', 'faq.a2': '是的，所有版本均支持团队协作，专业版及以上提供更精细的权限管理。',
+          'faq.q3': '数据安全如何保障？', 'faq.a3': '我们采用端到端加密，并通过 SOC2 Type II 认证，所有数据传输均使用 TLS 1.3。',
+          'faq.q4': '可以随时升级或降级吗？', 'faq.a4': '当然，您可以在控制台中随时调整订阅方案，费用按比例结算。',
+          'faq.q5': '是否提供免费试用？', 'faq.a5': '专业版提供 14 天免费试用，包含全部高级功能，无需绑定支付方式。',
+          'faq.q6': '支持哪些支付方式？', 'faq.a6': '支持支付宝、微信支付、银联及国际信用卡（Visa/MasterCard）。',
+          'cta.title': '准备好提升团队效率了吗？', 'cta.subtitle': '加入 10,000+ 团队，体验极速、安全的协作平台。',
+          'footer.desc': '为现代团队打造的高效协作平台。简洁、强大、安全。',
+          'footer.product': '产品', 'footer.product.features': '功能', 'footer.product.pricing': '价格', 'footer.product.changelog': '更新日志', 'footer.product.docs': '文档',
+          'footer.company': '公司', 'footer.company.about': '关于我们', 'footer.company.blog': '博客', 'footer.company.careers': '招聘', 'footer.company.press': '媒体',
+          'footer.resources': '资源', 'footer.resources.help': '帮助中心', 'footer.resources.community': '社区', 'footer.resources.api': 'API 文档', 'footer.resources.status': '状态',
+          'footer.legal': '法律', 'footer.legal.privacy': '隐私政策', 'footer.legal.terms': '服务条款', 'footer.legal.cookies': 'Cookie 设置',
+          'footer.copyright': '保留所有权利.', 'footer.tagline': '设计用于展示 · 极简现代'
+        }
+      };
+
+      let currentLang = 'en';
+
+      function setLanguage(lang) {
+        currentLang = lang;
+        document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (translations[lang] && translations[lang][key] !== undefined) {
+            el.textContent = translations[lang][key];
+          }
+        });
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+          const btnLang = btn.getAttribute('data-lang');
+          btn.classList.toggle('active', btnLang === lang);
+        });
+      }
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+          e.preventDefault();
+          const lang = this.getAttribute('data-lang');
+          if (lang && translations[lang]) setLanguage(lang);
+        });
+      });
+
+      // 默认英文
+      setLanguage('en');
+
+      // ------------------- 移动端抽屉 -------------------
+      const menuBtn = document.getElementById('menuBtn');
+      const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+      const drawer = document.getElementById('drawer');
+      const overlay = document.getElementById('overlay');
+
+      function openDrawer() {
+        drawer.classList.add('open');
+        overlay.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          overlay.classList.add('opacity-100');
+          overlay.classList.remove('opacity-0');
+        });
+        document.body.style.overflow = 'hidden';
+      }
+      function closeDrawer() {
+        drawer.classList.remove('open');
+        overlay.classList.remove('opacity-100');
+        overlay.classList.add('opacity-0');
+        setTimeout(() => overlay.classList.add('hidden'), 300);
+        document.body.style.overflow = '';
+      }
+      if (menuBtn) menuBtn.addEventListener('click', openDrawer);
+      if (closeDrawerBtn) closeDrawerBtn.addEventListener('click', closeDrawer);
+      if (overlay) overlay.addEventListener('click', closeDrawer);
+      document.querySelectorAll('#drawer a').forEach(link => link.addEventListener('click', closeDrawer));
+
+      // ------------------- 图片加载（渐变底兜底，加载后淡入） -------------------
+      document.querySelectorAll('.js-img').forEach(img => {
+        // 如果已缓存直接显示
+        if (img.complete && img.naturalWidth > 0) {
+          img.classList.add('loaded');
+        } else {
+          img.addEventListener('load', () => img.classList.add('loaded'));
+          // 兜底：加载失败也显示渐变底色，不出现破图
+          img.addEventListener('error', () => {
+            img.style.opacity = '0';
+          });
+        }
+      });
+
+      // ------------------- 滚动淡入 + 数字滚动 -------------------
+      const fadeSections = document.querySelectorAll('.fade-in-section');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            entry.target.querySelectorAll('.counter').forEach(counter => startCounter(counter));
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+      fadeSections.forEach(section => observer.observe(section));
+
+      function startCounter(el) {
+        if (el.dataset.animated === 'true') return;
+        el.dataset.animated = 'true';
+        const target = parseFloat(el.getAttribute('data-target'));
+        const decimal = parseInt(el.getAttribute('data-decimal') || '0', 10);
+        const duration = 1800;
+        const startTime = performance.now();
+
+        function updateCounter(currentTime) {
+          const elapsed = currentTime - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const easeOut = 1 - Math.pow(1 - progress, 3);
+          const currentValue = target * easeOut;
+          if (decimal > 0) {
+            el.textContent = currentValue.toFixed(decimal);
+          } else {
+            el.textContent = Math.floor(currentValue);
+          }
+          if (progress < 1) {
+            requestAnimationFrame(updateCounter);
+          } else {
+            if (decimal > 0) el.textContent = target.toFixed(decimal);
+            else el.textContent = target;
+          }
+        }
+        requestAnimationFrame(updateCounter);
+      }
+
+      // 平滑滚动
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          const href = this.getAttribute('href');
+          if (href === "#") return;
+          const targetElement = document.querySelector(href);
+          if (targetElement) {
+            e.preventDefault();
+            targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            if (drawer.classList.contains('open')) closeDrawer();
+          }
+        });
+      });
+    })();
+  </script>
+
+  <style>
+    #drawer { overflow-y: auto; }
+    :focus-visible { outline: 2px solid #4b5563; outline-offset: 2px; }
+  </style>
+</body>
+</html>
