@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#4f46e5">
+    <title>协作群聊</title>
+    <link rel="stylesheet" href="css/chat.css">
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-mark">群</div>
+            <div class="brand-text">
+                <h1>协作群聊</h1>
+                <p>Redis 实时消息室</p>
+            </div>
+        </div>
+
+        <div class="room-card">
+            <span class="room-caption">当前房间</span>
+            <strong>默认群聊</strong>
+            <span class="room-tag">公开频道</span>
+        </div>
+
+        <div class="sidebar-section">
+            <h2>连接状态</h2>
+            <div class="presence-row">
+                <span class="presence-dot" id="sidebarDot"></span>
+                <span>WebSocket 实时通道</span>
+                <span class="presence-value" id="sidebarStatus">连接中</span>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <h2>说明</h2>
+            <ul class="feature-list">
+                <li>消息持久化到 Redis</li>
+                <li>多实例通过 Pub/Sub 广播</li>
+                <li>刷新后自动加载最近记录</li>
+            </ul>
+        </div>
+
+        <div class="sidebar-footer">
+            <span id="currentUser">当前用户：未设置</span>
+        </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="chat-panel">
+        <header class="chat-header">
+            <div class="header-left">
+                <button class="icon-button mobile-only" id="menuButton" type="button" aria-label="打开侧栏">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="header-avatar">群</div>
+                <div class="header-title">
+                    <h2>默认群聊</h2>
+                    <div class="header-status">
+                        <span class="status-dot connecting" id="statusDot"></span>
+                        <span id="statusText">连接中</span>
+                    </div>
+                </div>
+            </div>
+            <button class="ghost-button" id="changeNickname" type="button">修改昵称</button>
+        </header>
+
+        <section class="messages" id="messages" aria-live="polite">
+            <div class="empty-state" id="emptyState">
+                <div class="empty-mark">群</div>
+                <h3>欢迎加入群聊</h3>
+                <p>发送一条消息开始交流，最近消息会保存在 Redis 中。</p>
+            </div>
+        </section>
+
+        <form class="composer" id="chatForm">
+            <div class="composer-input-wrap">
+                <textarea id="messageInput" rows="1" maxlength="1000" placeholder="输入消息，Enter 发送，Shift + Enter 换行" enterkeyhint="send" aria-label="消息内容"></textarea>
+            </div>
+            <button class="send-button" id="sendButton" type="submit">发送</button>
+        </form>
+    </main>
+</div>
+
+<div class="modal-backdrop" id="nicknameModal">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <h3 id="modalTitle">设置昵称</h3>
+        <p>昵称会显示在群聊消息中，仅保存在当前浏览器。</p>
+        <form id="nicknameForm">
+            <label for="nicknameInput">昵称</label>
+            <input id="nicknameInput" type="text" maxlength="20" placeholder="请输入昵称" autocomplete="nickname">
+            <p class="form-error" id="nicknameError"></p>
+            <button type="submit">进入群聊</button>
+        </form>
+    </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/config.js"></script>
+<script src="js/chat.js"></script>
+</body>
+</html>
