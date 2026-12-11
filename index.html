@@ -1,666 +1,1155 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Agnes 图片生成 · 闪创</title>
-  <!-- 使用 Nunito 字体更现代 -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <!-- Font Awesome 图标库 -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#ffd6ec" />
+    <title>✦ 二次元头像工坊 · Agnes</title>
+    <!-- 使用圆润可爱的中文字体，二次元感拉满 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome 图标库 -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
 
-    body {
-      font-family: 'Nunito', sans-serif;
-      background: linear-gradient(145deg, #0b0e1a 0%, #141a2b 100%);
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-      color: #eaeef6;
-    }
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
 
-    .card {
-      max-width: 860px;
-      width: 100%;
-      background: rgba(22, 28, 46, 0.8);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(100, 140, 255, 0.25);
-      border-radius: 2.5rem;
-      padding: 2.2rem 2.2rem 2.5rem;
-      box-shadow: 0 30px 50px -15px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(110, 160, 255, 0.1) inset;
-      transition: box-shadow 0.3s;
-    }
+      body {
+        font-family:
+          "M PLUS Rounded 1c", "Zen Maru Gothic", "PingFang SC",
+          "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+        background:
+          radial-gradient(
+            110% 60% at 90% -10%,
+            rgba(255, 183, 213, 0.55),
+            transparent 60%
+          ),
+          radial-gradient(
+            90% 55% at -10% 100%,
+            rgba(190, 160, 255, 0.5),
+            transparent 60%
+          ),
+          radial-gradient(
+            60% 40% at 50% 50%,
+            rgba(255, 230, 245, 0.55),
+            transparent 70%
+          ),
+          linear-gradient(160deg, #ffe9f4 0%, #f4e6ff 55%, #e2f0ff 100%);
+        color: #5a3a55;
+        min-height: 100dvh;
+        display: flex;
+        justify-content: center;
+        overflow-x: hidden;
+      }
 
-    .card:hover {
-      box-shadow: 0 35px 60px -18px rgba(30, 100, 255, 0.3), 0 0 0 1px rgba(130, 180, 255, 0.25) inset;
-    }
+      /* 背景漂浮装饰 */
+      .bg-deco {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+      }
 
-    .header {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      margin-bottom: 2rem;
-    }
+      .bg-deco span {
+        position: absolute;
+        opacity: 0.5;
+        animation: floaty 6s ease-in-out infinite;
+      }
 
-    .icon-badge {
-      background: linear-gradient(135deg, #3b7cff, #7a4aff);
-      width: 54px;
-      height: 54px;
-      border-radius: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 8px 20px -6px #2e5bff;
-      font-size: 1.8rem;
-      color: white;
-    }
+      .bg-deco .s1 {
+        top: 12%;
+        left: 8%;
+        font-size: 1.6rem;
+        color: #ffb3d9;
+        animation-delay: 0s;
+      }
+      .bg-deco .s2 {
+        top: 24%;
+        right: 10%;
+        font-size: 1.2rem;
+        color: #c9a4ff;
+        animation-delay: 1.2s;
+      }
+      .bg-deco .s3 {
+        top: 58%;
+        left: 6%;
+        font-size: 1.4rem;
+        color: #ffd9ec;
+        animation-delay: 2.1s;
+      }
+      .bg-deco .s4 {
+        top: 74%;
+        right: 8%;
+        font-size: 1.8rem;
+        color: #a5d8ff;
+        animation-delay: 0.8s;
+      }
+      .bg-deco .s5 {
+        top: 40%;
+        left: 50%;
+        font-size: 1.1rem;
+        color: #ffb3d9;
+        animation-delay: 3s;
+      }
+      .bg-deco .s6 {
+        top: 86%;
+        left: 30%;
+        font-size: 1.3rem;
+        color: #c9a4ff;
+        animation-delay: 1.6s;
+      }
 
-    .title h1 {
-      font-size: 1.9rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-      background: linear-gradient(to right, #ffffff, #b8ccff);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
+      @keyframes floaty {
+        0%,
+        100% {
+          transform: translateY(0) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-16px) rotate(12deg);
+        }
+      }
 
-    .title p {
-      font-size: 0.9rem;
-      color: #8e9ec9;
-      font-weight: 500;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 2px;
-    }
-
-    .title p i {
-      font-size: 0.7rem;
-      color: #4e7aff;
-    }
-
-    .api-tag {
-      display: inline-block;
-      background: rgba(76, 125, 255, 0.15);
-      border: 1px solid rgba(76, 125, 255, 0.35);
-      border-radius: 40px;
-      padding: 0.3rem 1rem;
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: #9bb9ff;
-      letter-spacing: 0.3px;
-      margin-left: auto;
-    }
-
-    .input-group {
-      margin-bottom: 1.8rem;
-    }
-
-    .input-group label {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      margin-bottom: 0.65rem;
-      color: #ccdaff;
-    }
-
-    .input-group label i {
-      color: #4f8aff;
-      font-size: 1rem;
-    }
-
-    .textarea-wrapper {
-      position: relative;
-      border-radius: 1.8rem;
-      transition: all 0.2s;
-    }
-
-    textarea {
-      width: 100%;
-      background: rgba(12, 18, 34, 0.8);
-      border: 1.5px solid rgba(80, 130, 255, 0.25);
-      border-radius: 1.8rem;
-      padding: 1.2rem 1.4rem;
-      font-family: 'Nunito', sans-serif;
-      font-size: 1rem;
-      font-weight: 500;
-      color: #f0f4ff;
-      resize: vertical;
-      min-height: 120px;
-      outline: none;
-      transition: 0.2s;
-      line-height: 1.5;
-      box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.5) inset;
-    }
-
-    textarea:focus {
-      border-color: #4f8aff;
-      background: rgba(16, 24, 44, 0.9);
-      box-shadow: 0 0 0 4px rgba(79, 138, 255, 0.15), 0 8px 18px -8px #000 inset;
-    }
-
-    textarea::placeholder {
-      color: #6b7ea6;
-      font-weight: 400;
-    }
-
-    .char-count {
-      position: absolute;
-      bottom: 12px;
-      right: 18px;
-      font-size: 0.7rem;
-      color: #6e85b5;
-      background: rgba(0, 0, 0, 0.3);
-      padding: 2px 10px;
-      border-radius: 30px;
-      font-weight: 500;
-    }
-
-    .row-actions {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-      margin: 1.8rem 0 2rem;
-      align-items: center;
-    }
-
-    .btn-primary {
-      background: linear-gradient(115deg, #3b6eff, #8a4aff);
-      border: none;
-      border-radius: 60px;
-      padding: 1rem 2.5rem;
-      font-weight: 700;
-      font-size: 1.1rem;
-      color: white;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      box-shadow: 0 12px 28px -8px #2b4eff;
-      letter-spacing: 0.2px;
-      flex: 1;
-      min-width: 200px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-    }
-
-    .btn-primary i {
-      font-size: 1.1rem;
-      transition: transform 0.2s;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      transform: translateY(-2px);
-      box-shadow: 0 18px 32px -8px #3b5eff;
-      filter: brightness(1.1);
-    }
-
-    .btn-primary:active:not(:disabled) {
-      transform: translateY(1px);
-      box-shadow: 0 8px 20px -6px #2b4eff;
-    }
-
-    .btn-primary:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-      box-shadow: 0 8px 18px -6px #1a2a66;
-    }
-
-    .btn-outline {
-      background: transparent;
-      border: 1.5px solid rgba(110, 150, 255, 0.5);
-      border-radius: 60px;
-      padding: 1rem 1.6rem;
-      font-weight: 600;
-      font-size: 0.95rem;
-      color: #b8ccff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      cursor: pointer;
-      transition: all 0.2s;
-      white-space: nowrap;
-    }
-
-    .btn-outline i {
-      font-size: 0.9rem;
-    }
-
-    .btn-outline:hover {
-      background: rgba(79, 138, 255, 0.12);
-      border-color: #6e9aff;
-      color: white;
-    }
-
-    .status-area {
-      margin-top: 1rem;
-      border-radius: 1.5rem;
-      background: rgba(10, 16, 30, 0.7);
-      border: 1px solid rgba(70, 110, 210, 0.25);
-      padding: 1rem 1.4rem;
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: #b0c2e6;
-      transition: 0.2s;
-      min-height: 68px;
-    }
-
-    .status-icon {
-      font-size: 1.4rem;
-      color: #5e8aff;
-      width: 30px;
-      text-align: center;
-    }
-
-    .status-text {
-      flex: 1;
-      word-break: break-word;
-    }
-
-    .status-text strong {
-      color: #d9e5ff;
-      font-weight: 700;
-    }
-
-    .spinner {
-      width: 22px;
-      height: 22px;
-      border: 2.5px solid rgba(110, 150, 255, 0.25);
-      border-top: 2.5px solid #5e8aff;
-      border-radius: 50%;
-      animation: spin 0.9s linear infinite;
-      display: inline-block;
-    }
-
-    @keyframes spin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-
-    .image-preview {
-      margin-top: 1.8rem;
-      background: #0b0f1c;
-      border-radius: 2rem;
-      padding: 1.6rem 1.6rem 1.2rem;
-      border: 1px solid rgba(90, 140, 255, 0.2);
-      box-shadow: 0 16px 30px -12px rgba(0, 0, 0, 0.7);
-      transition: opacity 0.3s;
-    }
-
-    .image-preview h3 {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: #b0c6ff;
-      margin-bottom: 1.2rem;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      letter-spacing: 0.3px;
-    }
-
-    .image-preview h3 i {
-      color: #4f8aff;
-    }
-
-    .image-wrapper {
-      position: relative;
-      background: #03050b;
-      border-radius: 1.5rem;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 240px;
-      border: 1px solid #24345e;
-    }
-
-    .image-wrapper img {
-      width: 100%;
-      height: auto;
-      display: block;
-      border-radius: 1.5rem;
-      max-height: 460px;
-      object-fit: contain;
-      background: #000;
-    }
-
-    .placeholder-image {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      padding: 2.5rem 1.5rem;
-      color: #4d628d;
-      text-align: center;
-      font-size: 0.9rem;
-      font-weight: 500;
-    }
-
-    .placeholder-image i {
-      font-size: 3.2rem;
-      color: #314d8a;
-      opacity: 0.6;
-    }
-
-    .error-msg {
-      color: #ff8a9c;
-      background: rgba(220, 60, 80, 0.1);
-      border-radius: 30px;
-      padding: 0.4rem 1.2rem;
-      font-size: 0.8rem;
-      font-weight: 600;
-      border-left: 3px solid #ff4d6d;
-      display: inline-block;
-      margin-top: 10px;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    /* 小屏幕优化 */
-    @media (max-width: 580px) {
+      /* H5 页面容器：手机端全屏铺满 */
       .card {
-        padding: 1.6rem;
-        border-radius: 2rem;
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 480px;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        padding: 18px 18px calc(16px + env(safe-area-inset-bottom));
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.86),
+          rgba(255, 244, 251, 0.92)
+        );
+        backdrop-filter: blur(8px);
       }
-      .title h1 {
-        font-size: 1.5rem;
+
+      .header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding-top: env(safe-area-inset-top);
       }
+
       .icon-badge {
-        width: 46px;
-        height: 46px;
-        font-size: 1.5rem;
+        flex: none;
+        width: 48px;
+        height: 48px;
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #ff9ecb, #b78bff);
+        box-shadow: 0 8px 18px -6px rgba(255, 120, 190, 0.55);
+        font-size: 1.4rem;
+        color: #fff;
+        border: 3px solid #fff;
+        position: relative;
       }
+
+      .icon-badge::after {
+        content: "✦";
+        position: absolute;
+        top: -6px;
+        right: -6px;
+        font-size: 0.85rem;
+        color: #ff6fae;
+        background: #fff;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 3px 8px rgba(255, 120, 190, 0.35);
+      }
+
+      .title h1 {
+        font-size: 1.3rem;
+        font-weight: 900;
+        letter-spacing: 0.02em;
+        line-height: 1.25;
+        background: linear-gradient(90deg, #ff5fa8, #8e63ff 60%, #4fb8ff);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .title p {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-top: 2px;
+        font-size: 0.74rem;
+        font-weight: 700;
+        color: #b486ad;
+      }
+
+      .title p i {
+        font-size: 0.65rem;
+        color: #ff6fae;
+      }
+
+      .api-tag {
+        margin-left: auto;
+        padding: 5px 12px;
+        border: 2px solid rgba(255, 120, 180, 0.35);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.75);
+        font-size: 0.7rem;
+        font-weight: 800;
+        color: #e0559a;
+        white-space: nowrap;
+        box-shadow: 0 4px 10px -4px rgba(255, 120, 180, 0.35);
+      }
+
+      .input-group label {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 8px;
+        font-size: 0.9rem;
+        font-weight: 800;
+        color: #7a4a68;
+      }
+
+      .input-group label i {
+        font-size: 0.9rem;
+        color: #ff6fae;
+      }
+
+      .label-row {
+        display: flex;
+        align-items: center;
+        margin-bottom: 8px;
+      }
+
+      .label-row label {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 0;
+        font-size: 0.9rem;
+        font-weight: 800;
+        color: #7a4a68;
+      }
+
+      .btn-mini {
+        margin-left: auto;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 5px 12px;
+        border: 2px solid rgba(142, 99, 255, 0.4);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.8);
+        color: #8e63ff;
+        font-family: inherit;
+        font-size: 0.74rem;
+        font-weight: 800;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+
+      .btn-mini:active {
+        background: rgba(214, 190, 255, 0.45);
+      }
+
+      .btn-mini:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+
+      .textarea-wrapper {
+        position: relative;
+      }
+
+      textarea {
+        width: 100%;
+        min-height: 96px;
+        padding: 14px 16px 28px;
+        border: 2px solid rgba(255, 150, 200, 0.4);
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.9);
+        color: #5a3a55;
+        font-family: inherit;
+        font-size: 16px; /* 16px 避免 iOS 聚焦时页面缩放 */
+        font-weight: 500;
+        line-height: 1.6;
+        resize: none;
+        outline: none;
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+      }
+
+      textarea:focus {
+        border-color: #ff8fc4;
+        background: #fff;
+        box-shadow: 0 0 0 4px rgba(255, 143, 196, 0.2);
+      }
+
+      textarea::placeholder {
+        color: #c9a3bb;
+        font-weight: 500;
+      }
+
+      .char-count {
+        position: absolute;
+        right: 12px;
+        bottom: 9px;
+        padding: 2px 10px;
+        border-radius: 99px;
+        background: #ffe3f1;
+        font-size: 0.68rem;
+        font-weight: 800;
+        color: #d76fa5;
+      }
+
+      /* 底部操作栏：H5 吸底 */
+      .row-actions {
+        position: sticky;
+        bottom: 0;
+        z-index: 10;
+        display: flex;
+        gap: 10px;
+        margin-top: auto;
+        padding: 10px 0 calc(2px + env(safe-area-inset-bottom));
+        background: linear-gradient(
+          180deg,
+          rgba(255, 244, 251, 0),
+          rgba(255, 244, 251, 0.96) 42%
+        );
+      }
+
       .btn-primary {
-        padding: 0.9rem 1.5rem;
-        font-size: 1rem;
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 52px;
+        border: none;
+        border-radius: 999px;
+        background: linear-gradient(115deg, #ff7ab8, #8e63ff);
+        box-shadow: 0 12px 24px -8px rgba(255, 110, 180, 0.55);
+        color: #fff;
+        font-family: inherit;
+        font-size: 1.05rem;
+        font-weight: 900;
+        letter-spacing: 0.06em;
+        cursor: pointer;
+        transition:
+          transform 0.15s,
+          opacity 0.15s;
+        text-shadow: 0 1px 3px rgba(150, 40, 110, 0.35);
       }
+
+      .btn-primary:active:not(:disabled) {
+        transform: scale(0.985);
+      }
+
+      .btn-primary:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        box-shadow: none;
+      }
+
+      .btn-primary i {
+        font-size: 1.05rem;
+      }
+
       .btn-outline {
-        padding: 0.9rem 1.2rem;
+        flex: none;
+        width: 92px;
+        min-height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        border: 2px solid rgba(255, 130, 190, 0.5);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.7);
+        color: #e0559a;
+        font-family: inherit;
+        font-size: 0.88rem;
+        font-weight: 800;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+
+      .btn-outline:active {
+        background: rgba(255, 190, 224, 0.45);
+      }
+
+      .btn-outline i {
         font-size: 0.85rem;
       }
-      .api-tag {
-        display: none;
+
+      .status-area {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 44px;
+        padding: 10px 14px;
+        border: 2px dashed rgba(255, 130, 190, 0.45);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.7);
+        font-size: 0.84rem;
+        font-weight: 700;
+        color: #9a6a88;
+        transition: 0.2s;
       }
-    }
-  </style>
-</head>
-<body>
-  <div class="card">
-    <!-- 头部 -->
-    <div class="header">
-      <div class="icon-badge">
-        <i class="fas fa-image"></i>
-      </div>
-      <div class="title">
-        <h1>图片生成</h1>
-        <p><i class="fas fa-bolt"></i> agnes-image-2.5-flash</p>
-      </div>
-      <div class="api-tag">
-        <i class="fas fa-key" style="margin-right: 4px;"></i> API 已配置
-      </div>
+
+      .status-icon {
+        flex: none;
+        width: 20px;
+        text-align: center;
+        font-size: 1.05rem;
+        color: #ff6fae;
+      }
+
+      .status-text {
+        flex: 1;
+        word-break: break-word;
+      }
+
+      .status-text strong {
+        color: #7a4a68;
+        font-weight: 900;
+      }
+
+      .spinner {
+        width: 18px;
+        height: 18px;
+        border: 2.5px solid rgba(255, 130, 190, 0.3);
+        border-top: 2.5px solid #ff6fae;
+        border-radius: 50%;
+        animation: spin 0.9s linear infinite;
+        display: inline-block;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      .image-preview {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 14px;
+        border: 2px solid rgba(255, 160, 210, 0.5);
+        border-radius: 26px;
+        background: rgba(255, 255, 255, 0.8);
+        box-shadow: 0 14px 28px -14px rgba(255, 140, 200, 0.45);
+      }
+
+      .image-preview h3 {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 0.84rem;
+        font-weight: 900;
+        letter-spacing: 0.06em;
+        color: #c2478e;
+      }
+
+      .image-preview h3 i {
+        color: #ff6fae;
+      }
+
+      .download-btn {
+        margin-left: auto;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 5px 12px;
+        border: 2px solid rgba(255, 130, 190, 0.5);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.8);
+        color: #e0559a;
+        font-family: inherit;
+        font-size: 0.72rem;
+        font-weight: 800;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+
+      .download-btn:active {
+        background: rgba(255, 190, 224, 0.45);
+      }
+
+      .image-wrapper {
+        position: relative;
+        width: 100%;
+        max-width: 300px;
+        margin: 0 auto;
+        aspect-ratio: 1 / 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        border: 2px dashed #ffc2de;
+        border-radius: 24px;
+        background:
+          radial-gradient(
+            circle at 50% 30%,
+            rgba(255, 150, 205, 0.22),
+            transparent 65%
+          ),
+          #fff5fb;
+      }
+
+      .image-wrapper img {
+        width: 74%;
+        height: auto;
+        aspect-ratio: 1 / 1;
+        display: block;
+        object-fit: cover;
+        border: 4px solid #fff;
+        outline: 3px solid #ffb0d5;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 18px 40px -16px rgba(255, 120, 185, 0.6);
+        /* 淡入渐显：只做 opacity 动画，合成器加速，不卡顿 */
+        opacity: 0;
+        transform: scale(0.96);
+        transition:
+          opacity 0.45s ease,
+          transform 0.45s cubic-bezier(0.34, 1.3, 0.64, 1);
+        will-change: opacity, transform;
+      }
+
+      .image-wrapper img.show {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      .placeholder-image {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        padding: 20px;
+        font-size: 0.84rem;
+        font-weight: 700;
+        color: #d49ab8;
+        text-align: center;
+        transition: opacity 0.3s ease;
+        will-change: opacity;
+      }
+
+      .placeholder-image i {
+        font-size: 2.6rem;
+        color: #ffb3d9;
+        opacity: 0.85;
+      }
+
+      .placeholder-image.fade-out {
+        opacity: 0;
+      }
+
+      .error-msg {
+        display: inline-block;
+        margin-top: 2px;
+        padding: 8px 12px;
+        border-left: 4px solid #ff6b7c;
+        border-radius: 12px;
+        background: rgba(255, 214, 220, 0.85);
+        color: #d94f60;
+        font-size: 0.76rem;
+        font-weight: 800;
+      }
+
+      .upload-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 10px;
+      }
+
+      .upload-btn {
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 14px;
+        border: 2px dashed rgba(142, 99, 255, 0.55);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.8);
+        color: #8e63ff;
+        font-family: inherit;
+        font-size: 0.8rem;
+        font-weight: 800;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+
+      .upload-btn:active {
+        background: rgba(214, 190, 255, 0.45);
+      }
+
+      .upload-thumb {
+        position: relative;
+        width: 52px;
+        height: 52px;
+        border-radius: 14px;
+        overflow: hidden;
+        border: 2px solid #ffb0d5;
+        box-shadow: 0 6px 14px -6px rgba(255, 120, 180, 0.5);
+      }
+
+      .upload-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .upload-thumb .thumb-remove {
+        position: absolute;
+        top: 2px;
+        right: 2px;
+        width: 18px;
+        height: 18px;
+        border: none;
+        border-radius: 50%;
+        background: rgba(255, 80, 110, 0.92);
+        color: #fff;
+        font-size: 0.6rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .upload-hint {
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: #b486ad;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      /* 桌面宽屏：按手机画框居中展示 */
+      @media (min-width: 640px) {
+        body {
+          align-items: center;
+          padding: 24px;
+        }
+        .card {
+          min-height: 720px;
+          border: 3px solid #ffd0e6;
+          border-radius: 32px;
+          box-shadow: 0 40px 80px -30px rgba(255, 120, 180, 0.45);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 背景漂浮星星装饰 -->
+    <div class="bg-deco" aria-hidden="true">
+      <span class="s1">✦</span>
+      <span class="s2">♡</span>
+      <span class="s3">✧</span>
+      <span class="s4">☻</span>
+      <span class="s5">✩</span>
+      <span class="s6">★</span>
     </div>
 
-    <!-- 提示词输入 -->
-    <div class="input-group">
-      <label><i class="fas fa-pen-fancy"></i> 图片描述 Prompt</label>
-      <div class="textarea-wrapper">
-        <textarea id="promptInput" placeholder="例如：一只赛博朋克风格的猫在霓虹灯下的雨夜街道上漫步，电影感，高细节..." maxlength="1000">一只赛博朋克风格的猫在霓虹灯下的雨夜街道上漫步，电影感，高细节</textarea>
-        <div class="char-count"><span id="charCount">72</span>/1000</div>
-      </div>
-    </div>
-
-    <!-- 按钮区 -->
-    <div class="row-actions">
-      <button class="btn-primary" id="generateBtn">
-        <i class="fas fa-wand-magic-sparkles"></i> 生成图片
-      </button>
-      <button class="btn-outline" id="clearBtn">
-        <i class="fas fa-rotate-left"></i> 清空
-      </button>
-    </div>
-
-    <!-- 状态显示 -->
-    <div class="status-area" id="statusArea">
-      <div class="status-icon"><i class="fas fa-circle-info"></i></div>
-      <div class="status-text" id="statusText">准备就绪，输入提示词后点击“生成图片”</div>
-    </div>
-
-    <!-- 图片预览区域 -->
-    <div class="image-preview" id="imagePreview">
-      <h3><i class="fas fa-image"></i> 预览</h3>
-      <div class="image-wrapper" id="imageWrapper">
-        <!-- 动态填充图片或占位符 -->
-        <div class="placeholder-image" id="placeholderImage">
-          <i class="fas fa-image"></i>
-          <span>生成的图片将在这里展示</span>
+    <div class="card">
+      <!-- 头部 -->
+      <div class="header">
+        <div class="icon-badge">
+          <i class="fas fa-user-circle"></i>
         </div>
-        <img id="resultImage" alt="生成的图片" style="display: none;">
+        <div class="title">
+          <h1>二次元头像工坊</h1>
+          <p><i class="fas fa-bolt"></i> agnes-image-2.5-flash</p>
+        </div>
+        <div class="api-tag">
+          <i class="fas fa-key" style="margin-right: 4px"></i> API 已配置
+        </div>
       </div>
-      <!-- 错误消息展示（可选） -->
-      <div id="errorContainer" class="hidden"></div>
+
+      <!-- 提示词输入 -->
+      <div class="input-group">
+        <div class="label-row">
+          <label
+            ><i class="fas fa-pen-fancy"></i> 头像描述
+            Prompt（例：萌系、赛璐璐上色…）</label
+          >
+          <button class="btn-mini" id="optimizeBtn">
+            <i class="fas fa-wand-magic-sparkles"></i> AI 优化
+          </button>
+        </div>
+        <div class="textarea-wrapper">
+          <textarea
+            id="promptInput"
+            placeholder="请输入想生成的角色类型，例如：萌系少女 / 赛博朋克猫 / Q版少年… 点「AI 优化」自动扩写 ✧"
+            maxlength="1000"
+          ></textarea>
+          <div class="char-count"><span id="charCount">0</span>/1000</div>
+        </div>
+        <!-- 上传图片（可选，供 AI 优化参考） -->
+        <div class="upload-row">
+          <button class="upload-btn" id="uploadBtn">
+            <i class="fas fa-image"></i> 上传图片
+          </button>
+          <input
+            type="file"
+            id="uploadInput"
+            accept="image/*"
+            style="display: none"
+          />
+          <div class="upload-thumb hidden" id="uploadThumb">
+            <img id="uploadThumbImg" alt="参考图" />
+            <button class="thumb-remove" id="thumbRemove" title="移除">
+              <i class="fas fa-xmark"></i>
+            </button>
+          </div>
+          <span class="upload-hint" id="uploadHint"
+            >可选：传一张参考图，AI 优化会结合图片内容改写文案</span
+          >
+        </div>
+      </div>
+
+      <!-- 状态显示 -->
+      <div class="status-area" id="statusArea">
+        <div class="status-icon"><i class="fas fa-circle-info"></i></div>
+        <div class="status-text" id="statusText">
+          准备就绪，输入提示词后点击「生成头像」哦～
+        </div>
+      </div>
+
+      <!-- 头像预览区域 -->
+      <div class="image-preview" id="imagePreview">
+        <h3>
+          <i class="fas fa-user-circle"></i> 头像预览 ♡
+          <button class="download-btn hidden" id="downloadBtn">
+            <i class="fas fa-download"></i> 下载
+          </button>
+        </h3>
+        <div class="image-wrapper" id="imageWrapper">
+          <!-- 动态填充头像或占位符 -->
+          <div class="placeholder-image" id="placeholderImage">
+            <i class="fas fa-user-circle"></i>
+            <span>生成的头像将在这里展示 ✧</span>
+          </div>
+          <img id="resultImage" alt="生成的头像" style="display: none" />
+        </div>
+        <!-- 错误消息展示（可选） -->
+        <div id="errorContainer" class="hidden"></div>
+      </div>
+
+      <!-- 底部操作栏 -->
+      <div class="row-actions">
+        <button class="btn-primary" id="generateBtn">
+          <i class="fas fa-wand-magic-sparkles"></i> 生成头像 ✦
+        </button>
+        <button class="btn-outline" id="clearBtn">
+          <i class="fas fa-rotate-left"></i> 清空
+        </button>
+      </div>
     </div>
-  </div>
 
-  <script>
-    (function() {
-      // ---------- 配置 ----------
-      const API_BASE = 'https://api.agnes-ai.cn/v1';
-      const MODEL = 'agnes-image-2.5-flash';
-      // 注意：API Key 硬编码在前端仅用于演示。生产环境请使用后端代理。
-      const API_KEY = 'sk-BvqR7Sfpt9iqCx77g9kmvs5mvowAnXu47QmhhyYbDc0v4jJg'; 
-      // 实际上根据用户提供的 // key，我们放置一个占位符，但为了可用性，可以保留一个示例 key。
-      // 不过用户没有提供真实 key，这里我们让用户自行修改，或者通过环境提示。
-      // 更好的方式：由于用户写 “key帮我写一个图片生成网页”，意味着需要填入自己的key。
-      // 我把key变量放在这里，方便用户替换。
-      // 更安全的做法是提示用户替换。
-      
-      // 但为了演示，我使用一个看起来像key的字符串，用户必须替换成真实key才可以使用。
-      // 我们在注释里说明。
-      
-      // 使用一个明显的占位符，但为了更友好，我们使用一个较长的假key，用户必须替换。
-      // 下面这个是演示 key，不可用。
-      const DEMO_KEY = 'sk-BvqR7Sfpt9iqCx77g9kmvs5mvowAnXu47QmhhyYbDc0v4jJg';
+    <script>
+      (function () {
+        // ---------- 配置 ----------
+        const API_BASE = "https://api.agnes-ai.cn/v1";
+        const MODEL = "agnes-image-2.5-flash";
+        const TEXT_MODEL = "agnes-3.0-flash"; // 文本模型，用于 AI 优化文案
+        // 注意：API Key 硬编码在前端仅用于演示。生产环境请使用后端代理。
+        // 请替换为你的 API Key（从 agnes-ai 控制台获取）
+        const API_KEY_TO_USE =
+          "sk-BvqR7Sfpt9iqCx77g9kmvs5mvowAnXu47QmhhyYbDc0v4jJg"; // <-- 改成你自己的key
 
-      // 为了让代码工作，如果用户没有替换，我们会给出错误提示。但网站会尝试调用。
-      // 建议用户替换。
-      
-      // 实际使用请替换为你的 apiKey (从 agnes-ai 控制台获取)
-      const API_KEY_TO_USE = 'sk-BvqR7Sfpt9iqCx77g9kmvs5mvowAnXu47QmhhyYbDc0v4jJg'; // <-- 改成你自己的key
-      
-      // 如果用户没改，这里会使用上面的假key，但请求会失败。我们做个标记。
-      
-      // ---------- DOM 元素 ----------
-      const promptInput = document.getElementById('promptInput');
-      const charCountSpan = document.getElementById('charCount');
-      const generateBtn = document.getElementById('generateBtn');
-      const clearBtn = document.getElementById('clearBtn');
-      const statusText = document.getElementById('statusText');
-      const statusArea = document.getElementById('statusArea');
-      const placeholderImage = document.getElementById('placeholderImage');
-      const resultImage = document.getElementById('resultImage');
-      const errorContainer = document.getElementById('errorContainer');
+        // ---------- DOM 元素 ----------
+        const promptInput = document.getElementById("promptInput");
+        const charCountSpan = document.getElementById("charCount");
+        const generateBtn = document.getElementById("generateBtn");
+        const clearBtn = document.getElementById("clearBtn");
+        const optimizeBtn = document.getElementById("optimizeBtn");
+        const uploadBtn = document.getElementById("uploadBtn");
+        const uploadInput = document.getElementById("uploadInput");
+        const uploadThumb = document.getElementById("uploadThumb");
+        const uploadThumbImg = document.getElementById("uploadThumbImg");
+        const thumbRemove = document.getElementById("thumbRemove");
+        const uploadHint = document.getElementById("uploadHint");
+        const downloadBtn = document.getElementById("downloadBtn");
+        const statusText = document.getElementById("statusText");
+        const statusArea = document.getElementById("statusArea");
+        const placeholderImage = document.getElementById("placeholderImage");
+        const resultImage = document.getElementById("resultImage");
+        const errorContainer = document.getElementById("errorContainer");
 
-      // ---------- 辅助函数 ----------
-      // 更新字符计数
-      function updateCharCount() {
-        const len = promptInput.value.length;
-        charCountSpan.textContent = len;
-      }
-      promptInput.addEventListener('input', updateCharCount);
-      
-      // 清空
-      clearBtn.addEventListener('click', () => {
-        promptInput.value = '';
-        updateCharCount();
-        // 重置图片预览
-        resetPreview();
-        setStatus('已清空，可以输入新的提示词', 'info');
-        // 移除错误
-        errorContainer.innerHTML = '';
-        errorContainer.classList.add('hidden');
-      });
+        // 当前参考图（base64 dataURL），供 AI 优化文案时作为图片输入
+        let refImageData = null;
 
-      // 重置图片预览区
-      function resetPreview() {
-        placeholderImage.style.display = 'flex';
-        resultImage.style.display = 'none';
-        resultImage.removeAttribute('src');
-      }
-
-      // 设置状态栏消息
-      function setStatus(message, type = 'info', isLoading = false) {
-        let iconHtml = '';
-        if (isLoading) {
-          iconHtml = `<span class="spinner"></span>`;
-        } else {
-          if (type === 'success') iconHtml = '<i class="fas fa-check-circle" style="color:#4cd964;"></i>';
-          else if (type === 'error') iconHtml = '<i class="fas fa-exclamation-triangle" style="color:#ff6b7c;"></i>';
-          else if (type === 'info') iconHtml = '<i class="fas fa-circle-info"></i>';
-          else iconHtml = '<i class="fas fa-circle-info"></i>';
+        // ---------- 辅助函数 ----------
+        // 更新字符计数 + 输入框高度自适应
+        function updateCharCount() {
+          const len = promptInput.value.length;
+          charCountSpan.textContent = len;
+          // 自适应：空文案收起，有内容时随文字展开（最小 96px）
+          promptInput.style.height = "auto";
+          promptInput.style.height =
+            Math.max(96, promptInput.scrollHeight) + "px";
         }
-        // 保留图标容器
-        const statusIconDiv = statusArea.querySelector('.status-icon');
-        if (statusIconDiv) {
-          statusIconDiv.innerHTML = iconHtml;
-        }
-        statusText.textContent = message;
-      }
+        promptInput.addEventListener("input", updateCharCount);
 
-      // 显示错误消息在图片下方
-      function showError(message) {
-        errorContainer.innerHTML = `<div class="error-msg"><i class="fas fa-bug"></i> ${message}</div>`;
-        errorContainer.classList.remove('hidden');
-      }
-
-      // 清除错误
-      function clearError() {
-        errorContainer.innerHTML = '';
-        errorContainer.classList.add('hidden');
-      }
-
-      // ---------- 生成图片逻辑 ----------
-      async function generateImage() {
-        const prompt = promptInput.value.trim();
-        if (!prompt) {
-          setStatus('请输入图片描述提示词', 'error');
-          return;
-        }
-
-        // 禁用按钮，显示加载
-        generateBtn.disabled = true;
-        generateBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 生成中...';
-        setStatus('正在向 Agnes AI 请求生成图片，请稍候...', 'info', true);
-        clearError();
-
-        // 隐藏旧图片，显示占位符
-        placeholderImage.style.display = 'flex';
-        resultImage.style.display = 'none';
-        resultImage.removeAttribute('src');
-
-        // 检查API KEY是否为演示占位符（建议用户替换）
-        if (API_KEY_TO_USE.includes('demo-key-replace') || API_KEY_TO_USE === 'sk-agnes-9f3a7c2e1b5d8f0a4c6e9b2d7f1a3c5e8b0d2f4a6c8e1b3d5f7a9c0e2b4d6f8a') {
-          console.warn('请替换 API_KEY_TO_USE 为有效的 Agnes API Key');
-        }
-
-        try {
-          // Agnes Image 2.5 Flash：文生图接口，同步返回图片地址
-          const requestBody = {
-            model: MODEL,
-            prompt: prompt,
-            size: '2K',
-            ratio: '16:9',
-            extra_body: { response_format: 'url' }
-          };
-
-          const response = await fetch(`${API_BASE}/images/generations`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Authorization': `Bearer ${API_KEY_TO_USE}`
-            },
-            body: JSON.stringify(requestBody)
+        // 平滑切换：占位图淡出 → 图片淡入（预加载，避免卡顿）
+        function showImage(url) {
+          return new Promise((resolve, reject) => {
+            const loader = new Image();
+            loader.onload = () => {
+              // 淡出占位
+              placeholderImage.classList.add("fade-out");
+              setTimeout(() => {
+                placeholderImage.style.display = "none";
+                resultImage.src = url;
+                resultImage.style.display = "block";
+                // 双 rAF 确保 display 切换后过渡能触发
+                requestAnimationFrame(() =>
+                  requestAnimationFrame(() => {
+                    resultImage.classList.add("show");
+                    downloadBtn.classList.remove("hidden");
+                    resolve();
+                  }),
+                );
+              }, 220);
+            };
+            loader.onerror = reject;
+            loader.src = url;
           });
+        }
 
-          if (!response.ok) {
-            const errorData = await response.json().catch(() => ({}));
-            const errorMsg = errorData.detail || errorData.message || errorData.error?.message || `HTTP ${response.status}`;
-            throw new Error(errorMsg);
+        function hideImage() {
+          resultImage.classList.remove("show");
+          placeholderImage.classList.remove("fade-out");
+          resultImage.style.display = "none";
+          placeholderImage.style.display = "flex";
+          downloadBtn.classList.add("hidden");
+        }
+
+        // 清空
+        clearBtn.addEventListener("click", () => {
+          promptInput.value = "";
+          updateCharCount();
+          removeRefImage();
+          // 重置头像预览
+          resetPreview();
+          setStatus("已清空，可以输入新的提示词啦 ♡", "info");
+          // 移除错误
+          clearError();
+        });
+
+        // 重置头像预览区
+        function resetPreview() {
+          hideImage();
+          resultImage.removeAttribute("src");
+        }
+
+        // ---------- 下载头像 ----------
+        downloadBtn.addEventListener("click", () => {
+          if (!resultImage.src) return;
+          const a = document.createElement("a");
+          a.href = resultImage.src;
+          a.download =
+            "avatar-" +
+            Date.now() +
+            (resultImage.src.startsWith("data:") ? ".png" : "");
+          // 跨域图片无法强制命名时退化为新标签页打开
+          a.target = "_blank";
+          a.rel = "noopener";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setStatus("已触发下载，若未开始请允许浏览器下载 ✦", "success");
+        });
+
+        // ---------- 上传参考图 ----------
+        uploadBtn.addEventListener("click", () => uploadInput.click());
+
+        uploadInput.addEventListener("change", () => {
+          const file = uploadInput.files[0];
+          if (!file) return;
+          if (!file.type.startsWith("image/")) {
+            showError("请选择图片文件（jpg / png / webp 等）");
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            refImageData = e.target.result; // dataURL
+            uploadThumbImg.src = refImageData;
+            uploadThumb.classList.remove("hidden");
+            uploadHint.textContent = "已上传参考图，AI 优化将结合图片内容";
+            clearError();
+          };
+          reader.readAsDataURL(file);
+        });
+
+        function removeRefImage() {
+          refImageData = null;
+          uploadInput.value = "";
+          uploadThumbImg.removeAttribute("src");
+          uploadThumb.classList.add("hidden");
+          uploadHint.textContent =
+            "可选：传一张参考图，AI 优化会结合图片内容改写文案";
+        }
+        thumbRemove.addEventListener("click", removeRefImage);
+
+        // ---------- AI 优化文案（agnes-3.0-flash 文本模型） ----------
+        async function optimizePrompt() {
+          const prompt = promptInput.value.trim();
+          if (!prompt && !refImageData) {
+            setStatus(
+              "先输入一点描述或上传一张参考图，再点 AI 优化哦～",
+              "error",
+            );
+            return;
+          }
+          if (refImageData && refImageData.length > 4 * 1024 * 1024) {
+            showError("参考图过大（超过 4MB），请换一张更小的图");
+            return;
           }
 
-          const data = await response.json();
-          console.log('API 响应:', data);
-
-          const item = data.data?.[0];
-          const imageUrl = item?.url || (item?.b64_json ? `data:image/png;base64,${item.b64_json}` : null);
-          if (!imageUrl) {
-            throw new Error('未能从响应中解析出图片地址，请检查API返回格式');
-          }
-
-          // 展示图片
-          resultImage.src = imageUrl;
-          resultImage.style.display = 'block';
-          placeholderImage.style.display = 'none';
-
-          setStatus('图片生成成功！', 'success');
+          optimizeBtn.disabled = true;
+          optimizeBtn.innerHTML =
+            '<i class="fas fa-spinner fa-spin"></i> 优化中...';
+          setStatus("AI 正在优化文案，请稍候 ✧", "info", true);
           clearError();
 
-        } catch (error) {
-          console.error('生成错误:', error);
-          setStatus(`生成失败: ${error.message}`, 'error');
-          showError(`请求失败: ${error.message}`);
-          // 保持占位符可见
-          placeholderImage.style.display = 'flex';
-          resultImage.style.display = 'none';
-        } finally {
-          // 恢复按钮
-          generateBtn.disabled = false;
-          generateBtn.innerHTML = '<i class="fas fa-wand-magic-sparkles"></i> 生成图片';
+          try {
+            const systemPrompt =
+              "你是一个二次元头像 Prompt 优化专家。请根据用户给出的文案（以及参考图，如有）改写为一段更生动、画面细节更丰富的文生图提示词。要求：只输出优化后的提示词本身，不要解释，不超过 150 字，保留原有核心元素，可补充光影、构图、上色风格等细节。";
+
+            const userContent = [];
+            if (prompt)
+              userContent.push({
+                type: "text",
+                text: `原始文案：${prompt}\n\n请优化为更适合生成二次元头像的提示词。`,
+              });
+            if (refImageData) {
+              userContent.push({
+                type: "image_url",
+                image_url: { url: refImageData },
+              });
+              userContent.push({
+                type: "text",
+                text: "这是参考图，请结合图片内容（角色、风格、配色、构图）改写文案。",
+              });
+            }
+
+            const response = await fetch(`${API_BASE}/chat/completions`, {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${API_KEY_TO_USE}`,
+              },
+              body: JSON.stringify({
+                model: TEXT_MODEL,
+                messages: [
+                  { role: "system", content: systemPrompt },
+                  { role: "user", content: userContent },
+                ],
+                temperature: 0.7,
+                max_tokens: 300,
+              }),
+            });
+
+            if (!response.ok) {
+              const errorData = await response.json().catch(() => ({}));
+              const errorMsg =
+                errorData.detail ||
+                errorData.message ||
+                errorData.error?.message ||
+                `HTTP ${response.status}`;
+              throw new Error(errorMsg);
+            }
+
+            const data = await response.json();
+            const optimized = (
+              data.choices?.[0]?.message?.content || ""
+            ).trim();
+            if (!optimized) {
+              throw new Error("模型未返回有效内容，请重试");
+            }
+
+            promptInput.value = optimized.slice(0, 1000);
+            updateCharCount();
+            setStatus("文案已优化，可以生成头像啦 ♡", "success");
+          } catch (error) {
+            console.error("优化错误:", error);
+            setStatus(`优化失败: ${error.message}`, "error");
+            showError(`AI 优化失败: ${error.message}`);
+          } finally {
+            optimizeBtn.disabled = false;
+            optimizeBtn.innerHTML =
+              '<i class="fas fa-wand-magic-sparkles"></i> AI 优化';
+          }
         }
-      }
+        optimizeBtn.addEventListener("click", optimizePrompt);
 
-      // 监听生成按钮
-      generateBtn.addEventListener('click', generateImage);
+        // 设置状态栏消息
+        function setStatus(message, type = "info", isLoading = false) {
+          let iconHtml = "";
+          if (isLoading) {
+            iconHtml = `<span class="spinner"></span>`;
+          } else {
+            if (type === "success")
+              iconHtml =
+                '<i class="fas fa-check-circle" style="color:#5fd98a;"></i>';
+            else if (type === "error")
+              iconHtml =
+                '<i class="fas fa-exclamation-triangle" style="color:#ff6b7c;"></i>';
+            else iconHtml = '<i class="fas fa-circle-info"></i>';
+          }
+          // 保留图标容器
+          const statusIconDiv = statusArea.querySelector(".status-icon");
+          if (statusIconDiv) {
+            statusIconDiv.innerHTML = iconHtml;
+          }
+          statusText.textContent = message;
+        }
 
-      // 初始化字数统计
-      updateCharCount();
+        // 显示错误消息在头像下方
+        function showError(message) {
+          errorContainer.innerHTML = `<div class="error-msg"><i class="fas fa-bug"></i> ${message}</div>`;
+          errorContainer.classList.remove("hidden");
+        }
 
-      // 额外的提示：在状态栏说明如果API key无效会失败
-      // 可以给用户一个提醒，但不影响。
-      // 同时提供一种方式让用户修改key? 只是演示。
-      // 如果用户想要更完善，可以添加一个设置key的输入框。但为了简洁，就这样。
-      
-      // 显示一个警告如果key是占位符（这里我们使用的假key已经包含特定片段）
-      if (API_KEY_TO_USE.includes('9f3a7c2e1b5d8f0a4c6e9b2d7f1a3c5e8b0d2f4a6c8e1b3d5f7a9c0e2b4d6f8a')) {
-        // 这其实也是个假key，只是为了看起来像真的。用户必须替换。
-        // 但为了不影响体验，不显示错误，只console警告。
-        console.warn('⚠️ 当前使用的是示例 API Key，请替换 API_KEY_TO_USE 变量为你自己的 key。');
-      }
+        // 清除错误
+        function clearError() {
+          errorContainer.innerHTML = "";
+          errorContainer.classList.add("hidden");
+        }
 
-      // 如果用户想要替换key，可以在源码中搜索 API_KEY_TO_USE 进行修改。
-    })();
-  </script>
-  <!-- 说明：API Key 请替换 script 中的 API_KEY_TO_USE 变量为你自己的密钥。 -->
-</body>
+        // ---------- 生成头像逻辑 ----------
+        async function generateImage() {
+          const prompt = promptInput.value.trim();
+          if (!prompt) {
+            setStatus("请输入头像描述提示词哦～", "error");
+            return;
+          }
+
+          // 禁用按钮，显示加载
+          generateBtn.disabled = true;
+          generateBtn.innerHTML =
+            '<i class="fas fa-spinner fa-spin"></i> 绘制中...';
+          setStatus("正在召唤 Agnes 为你绘制头像，请稍候 ✦", "info", true);
+          clearError();
+
+          // 隐藏旧头像，显示占位符
+          hideImage();
+          resultImage.removeAttribute("src");
+
+          try {
+            // Agnes Image 2.5 Flash：文生图接口，同步返回图片地址
+            const requestBody = {
+              model: MODEL,
+              prompt: prompt,
+              size: "1K",
+              ratio: "1:1",
+              extra_body: { response_format: "url" },
+            };
+
+            const response = await fetch(`${API_BASE}/images/generations`, {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${API_KEY_TO_USE}`,
+              },
+              body: JSON.stringify(requestBody),
+            });
+
+            if (!response.ok) {
+              const errorData = await response.json().catch(() => ({}));
+              const errorMsg =
+                errorData.detail ||
+                errorData.message ||
+                errorData.error?.message ||
+                `HTTP ${response.status}`;
+              throw new Error(errorMsg);
+            }
+
+            const data = await response.json();
+            console.log("API 响应:", data);
+
+            const item = data.data?.[0];
+            const imageUrl =
+              item?.url ||
+              (item?.b64_json
+                ? `data:image/png;base64,${item.b64_json}`
+                : null);
+            if (!imageUrl) {
+              throw new Error("未能从响应中解析出头像地址，请检查API返回格式");
+            }
+
+            // 展示头像（先预加载，图片就绪后再淡入，避免闪烁卡顿）
+            await showImage(imageUrl);
+            setStatus("头像生成成功！✧", "success");
+            clearError();
+          } catch (error) {
+            console.error("生成错误:", error);
+            setStatus(`生成失败: ${error.message}`, "error");
+            showError(`请求失败: ${error.message}`);
+            // 保持占位符可见
+            hideImage();
+          } finally {
+            // 恢复按钮
+            generateBtn.disabled = false;
+            generateBtn.innerHTML =
+              '<i class="fas fa-wand-magic-sparkles"></i> 生成头像 ✦';
+          }
+        }
+
+        // 监听生成按钮
+        generateBtn.addEventListener("click", generateImage);
+
+        // 初始化字数统计
+        updateCharCount();
+
+        // 如果 API Key 仍是占位符，仅 console 提醒，不影响体验
+        if (
+          API_KEY_TO_USE.includes("demo-key-replace") ||
+          API_KEY_TO_USE ===
+            "sk-agnes-9f3a7c2e1b5d8f0a4c6e9b2d7f1a3c5e8b0d2f4a6c8e1b3d5f7a9c0e2b4d6f8a"
+        ) {
+          console.warn("⚠️ 请替换 API_KEY_TO_USE 为有效的 Agnes API Key");
+        }
+      })();
+    </script>
+    <!-- 说明：API Key 请替换 script 中的 API_KEY_TO_USE 变量为你自己的密钥。 -->
+  </body>
 </html>
